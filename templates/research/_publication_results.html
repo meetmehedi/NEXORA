@@ -1,0 +1,12 @@
+{% if publications %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for pub in publications %}
+            {% include "partials/cards/publication_card.html" with pub=pub %}
+        {% endfor %}
+    </div>
+{% elif not has_any_publications %}
+    {% include "partials/empty_state.html" with empty_title="No publications yet" empty_message="NEXORA Labs publications, technical reports, and ongoing studies will be published here." %}
+{% else %}
+    {% url 'research:list' as research_url %}
+    {% include "partials/empty_state.html" with empty_title="No matching publications" empty_message="Try clearing your search or adjusting the year, status, or topic filters." reset_url=research_url %}
+{% endif %}

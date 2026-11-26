@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Team — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}Meet the student founders, researchers, engineers, and security practitioners building NEXORA in Bangladesh.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Team" %}
+        {% include "partials/section_header.html" with eyebrow="PEOPLE" title="The minds behind NEXORA." subtitle="Student founders, engineers, researchers, and security builders collaborating across our four divisions." %}
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-16">
+    {% if founders %}
+        <div>
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Founding Leadership</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for member in founders %}
+                    {% include "partials/cards/team_card.html" with member=member %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if team_members %}
+        <div>
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Engineers, Researchers &amp; Fellows</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for member in team_members %}
+                    {% include "partials/cards/team_card.html" with member=member %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if not founders and not team_members %}
+        {% include "partials/empty_state.html" with empty_title="Team directory is being updated" empty_message="Team member profiles will appear here once published in NEXORA Admin." %}
+    {% endif %}
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

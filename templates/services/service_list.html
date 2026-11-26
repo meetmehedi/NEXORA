@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Services &amp; Business Model — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}NEXORA delivers client services in R&D, software & ETL engineering, security assessments, and venture building while creating its own products.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Services" %}
+        {% include "partials/section_header.html" with eyebrow="HOW WE OPERATE" title="Client services &amp; our own products." subtitle="NEXORA operates a dual model: we partner with organizations to solve hard technical problems and reinvest insights into independent products." %}
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="nexora-card p-6 border-indigo-500/30">
+                <span class="font-mono text-xs uppercase tracking-wider text-indigo-500">01 &middot; Client Services</span>
+                <h2 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">Bespoke Engineering, R&amp;D &amp; Security</h2>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Engagements scoped transparently around your architecture, data pipelines, security posture, or research prototype goals.</p>
+            </div>
+            <div class="nexora-card p-6 border-sky-500/30">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-500">02 &middot; Own Products</span>
+                <h2 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">In-House SaaS &amp; Research Tools</h2>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Products built, maintained, and incubated directly by NEXORA teams across Systems, Labs, Secure, and Ventures.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-14">
+    {% if services %}
+        {% for division in divisions %}
+            {% with div_services=division.services.all %}
+                {% if div_services %}
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                                <span class="h-3 w-3 rounded-full" style="background: {{ division.accent_color }};"></span>
+                                {{ division.name }}
+                            </h2>
+                            <a href="{{ division.get_absolute_url }}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Division overview &rarr;</a>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {% for service in div_services %}
+                                {% if service.is_published %}
+                                    {% include "partials/cards/service_card.html" with service=service %}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endwith %}
+        {% endfor %}
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="No services listed yet" empty_message="Services are being updated. Contact us to discuss custom engineering or research engagements." %}
+    {% endif %}
+
+    {% if own_products %}
+        <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white">Our Own Products</h2>
+                <a href="{% url 'products:list' %}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Explore full catalog &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for product in own_products %}
+                    {% include "partials/cards/product_card.html" with product=product %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

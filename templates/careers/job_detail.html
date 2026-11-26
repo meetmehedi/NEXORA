@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} — Careers — {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    {% url 'careers:list' as careers_url %}
+    {% include "partials/breadcrumbs.html" with parent_label="Careers" parent_url=careers_url current_label=job.title %}
+
+    <div class="flex flex-wrap items-center gap-2 mb-4 text-xs font-mono">
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">{{ job.get_job_type_display }}</span>
+        <span class="nexora-badge border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">{{ job.department }}</span>
+        <span class="nexora-badge border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">{{ job.location }}</span>
+        {% if not job.is_open %}
+            <span class="nexora-badge border-rose-500/40 bg-rose-500/10 text-rose-500">Closed</span>
+        {% endif %}
+    </div>
+
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white">{{ job.title }}</h1>
+    {% if job.deadline %}
+        <p class="mt-3 text-sm text-slate-500 font-mono">Deadline: {{ job.deadline|date:"F d, Y" }}</p>
+    {% endif %}
+
+    <div class="mt-10 space-y-8">
+        <div class="nexora-card p-7">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-4">Role Description</h2>
+            <div class="prose prose-slate dark:prose-invert max-w-none">{{ job.description|safe }}</div>
+        </div>
+
+        <div class="nexora-card p-7">
+            <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-4">Requirements</h2>
+            <div class="prose prose-slate dark:prose-invert max-w-none">{{ job.requirements|safe }}</div>
+        </div>
+    </div>
+
+    {% if job.is_open %}
+        <div class="mt-10 nexora-card p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-indigo-500/30">
+            <div>
+                <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Interested in this opportunity?</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Apply directly or send your portfolio/CV via our contact page.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                {% if job.apply_url %}
+                    <a href="{{ job.apply_url }}" target="_blank" rel="noopener noreferrer" class="nexora-btn-primary">Apply Online &#8599;</a>
+                {% elif job.apply_email %}
+                    <a href="mailto:{{ job.apply_email }}?subject=Application:%20{{ job.title|urlencode }}" class="nexora-btn-primary">Apply via Email</a>
+                {% else %}
+                    <a href="{% url 'contact:index' %}?subject=careers" class="nexora-btn-primary">Apply via Contact</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

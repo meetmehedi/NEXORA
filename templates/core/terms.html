@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Use — {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    {% include "partials/breadcrumbs.html" with current_label="Terms of Use" %}
+    <h1 class="font-display text-4xl font-bold text-slate-900 dark:text-white">Terms of Use</h1>
+    <p class="mt-2 text-xs font-mono text-slate-500">Template terms — review and finalize with legal counsel before production launch.</p>
+
+    <div class="mt-8 prose prose-slate dark:prose-invert max-w-none">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing this website operated by {{ site_settings.company_name }}, you agree to use the site lawfully and without attempting to disrupt, scrape, or probe unauthorized endpoints.</p>
+
+        <h2>2. Intellectual Property</h2>
+        <p>All NEXORA trademarks, branding, case study write-ups, and original product materials belong to {{ site_settings.company_name }} unless otherwise noted (such as open-source or academic publications governed by their stated licenses).</p>
+
+        <h2>3. Client Engagements</h2>
+        <p>Information on services and products is provided for general informational purposes. Formal client engagements, deliverables, and security assessments are governed exclusively by signed written agreements.</p>
+
+        <h2>4. Contact</h2>
+        <p>Questions regarding these terms may be directed to <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} — {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    {% url 'projects:list' as projects_url %}
+    {% include "partials/breadcrumbs.html" with parent_label="Projects" parent_url=projects_url current_label=project.title %}
+
+    <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="nexora-badge border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-300">{{ project.division.name }}</span>
+        {% if project.client_name %}
+            <span class="text-xs font-mono text-slate-500">Client: {{ project.client_name }}</span>
+        {% endif %}
+    </div>
+
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white leading-tight">
+        {{ project.title }}
+    </h1>
+
+    {% if project.tech_stack.all %}
+        <div class="mt-5 flex flex-wrap gap-2">
+            {% for tag in project.tech_stack.all %}
+                <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-mono text-slate-700 dark:text-slate-300">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if project.cover_image %}
+        <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800">
+            <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full max-h-[480px] object-cover">
+        </div>
+    {% endif %}
+
+    <div class="mt-10 space-y-8">
+        <div class="nexora-card p-7">
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-500">01 &middot; Problem</span>
+            <div class="mt-3 prose prose-slate dark:prose-invert max-w-none">
+                {{ project.problem|safe }}
+            </div>
+        </div>
+
+        <div class="nexora-card p-7">
+            <span class="text-xs font-mono uppercase tracking-widest text-indigo-500">02 &middot; Solution</span>
+            <div class="mt-3 prose prose-slate dark:prose-invert max-w-none">
+                {{ project.solution|safe }}
+            </div>
+        </div>
+
+        <div class="nexora-card p-7">
+            <span class="text-xs font-mono uppercase tracking-widest text-emerald-500">03 &middot; Outcomes &amp; Results</span>
+            <div class="mt-3 prose prose-slate dark:prose-invert max-w-none">
+                {{ project.results|safe }}
+            </div>
+        </div>
+    </div>
+
+    {% if project.gallery.all %}
+        <div class="mt-12">
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-5">Gallery</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {% for item in project.gallery.all %}
+                    <button type="button" data-lightbox-src="{{ item.image.url }}" data-lightbox-caption="{{ item.caption }}"
+                            class="nexora-card-hover overflow-hidden text-left">
+                        <img src="{{ item.image.url }}" alt="{{ item.caption|default:project.title }}" loading="lazy" class="aspect-[16/10] w-full object-cover">
+                        {% if item.caption %}
+                            <p class="p-3 text-xs text-slate-600 dark:text-slate-400">{{ item.caption }}</p>
+                        {% endif %}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ division.name }} — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}{{ division.short_description }}{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16 sm:py-20">
+    <div class="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full opacity-25 blur-3xl" style="background: {{ division.accent_color }};"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% url 'divisions:list' as divisions_url %}
+        {% include "partials/breadcrumbs.html" with parent_label="Divisions" parent_url=divisions_url current_label=division.name %}
+
+        <div class="flex items-center gap-4 mb-5">
+            <div class="h-12 w-12 rounded-2xl border border-slate-300/60 dark:border-slate-700 flex items-center justify-center"
+                 style="color: {{ division.accent_color }}; background: {{ division.accent_color }}18;">
+                {% include "partials/icon.html" with name=division.icon class="h-6 w-6" %}
+            </div>
+            <span class="nexora-badge border-slate-300 dark:border-slate-700" style="color: {{ division.accent_color }};">
+                NEXORA DIVISION
+            </span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {{ division.name }}
+        </h1>
+        <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
+            {{ division.short_description }}
+        </p>
+
+        {% if division.long_description %}
+            <div class="mt-8 prose prose-slate dark:prose-invert max-w-3xl">
+                {{ division.long_description|safe }}
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pt-14">
+    {% if services %}
+    <section>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for service in services %}
+                {% include "partials/cards/service_card.html" with service=service %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if products %}
+    <section>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Products &amp; Ventures</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for product in products %}
+                {% include "partials/cards/product_card.html" with product=product %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Case Studies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in projects %}
+                {% include "partials/cards/project_card.html" with project=project %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if publications %}
+    <section>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Publications</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for pub in publications %}
+                {% include "partials/cards/publication_card.html" with pub=pub %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if team_members %}
+    <section>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">People in {{ division.name }}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for member in team_members %}
+                {% include "partials/cards/team_card.html" with member=member %}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

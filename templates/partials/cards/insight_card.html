@@ -1,0 +1,42 @@
+<article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="{{ insight.get_absolute_url }}" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden">
+        {% if insight.cover_image %}
+            <img src="{{ insight.cover_image.url }}" alt="{{ insight.title }}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+        {% else %}
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg px-6">
+                <span class="font-mono text-xs uppercase tracking-widest text-indigo-500/70">
+                    {{ insight.category.name|default:"NEXORA Insight" }}
+                </span>
+            </div>
+        {% endif %}
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                {% if insight.category %}
+                    <a href="{{ insight.category.get_absolute_url }}" class="font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                        {{ insight.category.name }}
+                    </a>
+                    <span>&middot;</span>
+                {% endif %}
+                <time datetime="{{ insight.published_at|date:'Y-m-d' }}">{{ insight.published_at|date:"M d, Y" }}</time>
+                <span>&middot;</span>
+                <span>{{ insight.reading_time_minutes }} min read</span>
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                <a href="{{ insight.get_absolute_url }}" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    {{ insight.title }}
+                </a>
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+                {{ insight.excerpt }}
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-700 dark:text-slate-300">
+                {% if insight.author %}{{ insight.author.name }}{% else %}NEXORA Team{% endif %}
+            </span>
+            <a href="{{ insight.get_absolute_url }}" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Read &rarr;</a>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,33 @@
+<article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="{{ product.get_absolute_url }}" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        {% if product.cover_image %}
+            <img src="{{ product.cover_image.url }}" alt="{{ product.name }}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+        {% else %}
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg">
+                <span class="font-display text-2xl font-bold tracking-wider text-indigo-500/50">{{ product.name|truncatechars:18 }}</span>
+            </div>
+        {% endif %}
+        <span class="absolute top-3 right-3 nexora-badge {% if product.status == 'live' %}border-emerald-500/40 bg-emerald-500/15 text-emerald-300{% elif product.status == 'beta' %}border-sky-500/40 bg-sky-500/15 text-sky-300{% elif product.status == 'development' %}border-indigo-500/40 bg-indigo-500/15 text-indigo-300{% else %}border-amber-500/40 bg-amber-500/15 text-amber-300{% endif %} backdrop-blur-md">
+            {{ product.get_status_display }}
+        </span>
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">{{ product.division.name }}</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="{{ product.get_absolute_url }}" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    {{ product.name }}
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {{ product.tagline }}
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold">
+            <a href="{{ product.get_absolute_url }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">View product &rarr;</a>
+            {% if product.website_url %}
+                <a href="{{ product.website_url }}" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 dark:hover:text-white">Visit &#8599;</a>
+            {% endif %}
+        </div>
+    </div>
+</article>

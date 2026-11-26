@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}About — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}Learn about NEXORA (NEXT + AURA), an independent student-founded innovation company based in Bangladesh.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16 sm:py-24">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="About NEXORA" %}
+        <div class="max-w-3xl">
+            <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-4">
+                OUR STORY &middot; NEXT + AURA
+            </span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Empowering what comes next, from Bangladesh to the world.
+            </h1>
+            <p class="mt-5 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong>NEXORA</strong>—derived from <strong>NEXT + AURA</strong>—is an independent, student-founded innovation company
+                based in Bangladesh. Rather than limiting ourselves to a single niche, we operate across research, software
+                engineering, cybersecurity, and venture creation—serving clients and building our own products side by side.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="nexora-card p-8 reveal">
+            <span class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Mission</span>
+            <h2 class="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">Why we exist</h2>
+            <p class="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {{ site_settings.mission }}
+            </p>
+        </div>
+        <div class="nexora-card p-8 reveal">
+            <span class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400">Vision</span>
+            <h2 class="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white">Where we are heading</h2>
+            <p class="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                {{ site_settings.vision }}
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="mb-10">
+        {% include "partials/section_header.html" with eyebrow="VALUES" title="How we work and decide." %}
+    </div>
+    {% if values %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {% for val in values %}
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        {% include "partials/icon.html" with name=val.icon class="h-5 w-5" %}
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">{{ val.title }}</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{{ val.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="Values coming soon" empty_message="Core values will be displayed here once published." %}
+    {% endif %}
+</section>
+
+<!-- Timeline -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="mb-10">
+        {% include "partials/section_header.html" with eyebrow="TIMELINE" title="Our evolution." subtitle="Key chapters shaping the NEXORA innovation ecosystem." %}
+    </div>
+    <div class="relative border-l border-indigo-500/30 pl-6 space-y-8">
+        {% for item in milestones %}
+            <div class="relative reveal">
+                <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-indigo-500 ring-4 ring-slate-50 dark:ring-[#070913]"></span>
+                <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">{{ item.period }}</span>
+                <h3 class="mt-1 font-display text-xl font-bold text-slate-900 dark:text-white">{{ item.title }}</h3>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">{{ item.description }}</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if partners %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="mb-8">
+        {% include "partials/section_header.html" with eyebrow="ECOSYSTEM" title="Partners &amp; Affiliations" %}
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        {% for partner in partners %}
+            <a {% if partner.website_url %}href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer"{% endif %}
+               class="nexora-card p-5 flex items-center gap-3 hover:border-indigo-500/40">
+                {% if partner.logo %}
+                    <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy" class="h-8 w-auto object-contain">
+                {% endif %}
+                <span class="text-sm font-medium text-slate-800 dark:text-slate-200">{{ partner.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

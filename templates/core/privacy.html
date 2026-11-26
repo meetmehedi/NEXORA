@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    {% include "partials/breadcrumbs.html" with current_label="Privacy Policy" %}
+    <h1 class="font-display text-4xl font-bold text-slate-900 dark:text-white">Privacy Policy</h1>
+    <p class="mt-2 text-xs font-mono text-slate-500">Template policy — review and finalize with legal counsel before production launch.</p>
+
+    <div class="mt-8 prose prose-slate dark:prose-invert max-w-none">
+        <h2>1. Information We Collect</h2>
+        <p>When you submit our contact form or subscribe to our newsletter, {{ site_settings.company_name }} collects only the information you explicitly provide (such as your name, email address, optional phone number, and message content), along with basic request metadata (IP address and user agent) used strictly for spam prevention and security auditing.</p>
+
+        <h2>2. Cookies &amp; Local Storage</h2>
+        <p>We use essential cookies required for form security (CSRF protection) and session handling. Your light/dark theme choice and cookie notice preference are stored locally in your browser via <code>localStorage</code>.</p>
+
+        <h2>3. How We Use Information</h2>
+        <p>Submitted inquiries are used solely to respond to your request or evaluate collaboration opportunities. We do not sell or rent personal contact details to third parties.</p>
+
+        <h2>4. Data Retention &amp; Contact</h2>
+        <p>You may request access, correction, or deletion of your inquiry or newsletter record at any time by contacting <a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>.</p>
+    </div>
+</section>
+{% endblock %}

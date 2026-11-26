@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ insight.seo_title|default:insight.title }} — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}{{ insight.seo_description|default:insight.excerpt }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ insight.seo_title|default:insight.title }}{% endblock %}
+{% block og_description %}{{ insight.seo_description|default:insight.excerpt }}{% endblock %}
+{% block twitter_title %}{{ insight.seo_title|default:insight.title }}{% endblock %}
+{% block twitter_description %}{{ insight.seo_description|default:insight.excerpt }}{% endblock %}
+{% block og_image %}{% if insight.cover_image %}{{ request.scheme }}://{{ request.get_host }}{{ insight.cover_image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block json_ld %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{ insight.title|escapejs }}",
+    "description": "{{ insight.excerpt|escapejs }}",
+    "datePublished": "{{ insight.published_at|date:'c' }}",
+    "dateModified": "{{ insight.updated_at|date:'c' }}",
+    "author": {
+        "@type": "Person",
+        "name": "{% if insight.author %}{{ insight.author.name|escapejs }}{% else %}NEXORA Team{% endif %}"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "{{ site_settings.company_name|escapejs }}"
+    }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    {% url 'insights:list' as insights_url %}
+    {% include "partials/breadcrumbs.html" with parent_label="Insights" parent_url=insights_url current_label=insight.title %}
+
+    <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400 mb-4">
+        {% if insight.category %}
+            <a href="{{ insight.category.get_absolute_url }}" class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+                {{ insight.category.name }}
+            </a>
+        {% endif %}
+        <time datetime="{{ insight.published_at|date:'Y-m-d' }}">{{ insight.published_at|date:"F d, Y" }}</time>
+        <span>&middot;</span>
+        <span>{{ insight.reading_time_minutes }} min read</span>
+    </div>
+
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white leading-tight">
+        {{ insight.title }}
+    </h1>
+
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        {{ insight.excerpt }}
+    </p>
+
+    {% if insight.author %}
+        <div class="mt-6 flex items-center gap-3">
+            {% if insight.author.photo %}
+                <img src="{{ insight.author.photo.url }}" alt="{{ insight.author.name }}" class="h-11 w-11 rounded-xl object-cover">
+            {% else %}
+                <div class="h-11 w-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center font-display font-bold text-sm">
+                    {{ insight.author.initials }}
+                </div>
+            {% endif %}
+            <div>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ insight.author.name }}</p>
+                <p class="text-xs text-slate-500">{{ insight.author.role }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if insight.cover_image %}
+        <div class="mt-8 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800">
+            <img src="{{ insight.cover_image.url }}" alt="{{ insight.title }}" class="w-full max-h-[460px] object-cover">
+        </div>
+    {% endif %}
+
+    <div class="mt-10 prose prose-slate dark:prose-invert prose-lg max-w-none">
+        {{ insight.body|safe }}
+    </div>
+
+    {% if insight.tags.all %}
+        <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+            {% for tag in insight.tags.all %}
+                <a href="{% url 'insights:tag' slug=tag.slug %}" class="rounded-lg bg-slate-100 dark:bg-slate-800 px-3 py-1 text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-indigo-400">
+                    #{{ tag.name }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if related_insights %}
+        <div class="mt-16 pt-10 border-t border-slate-200 dark:border-slate-800">
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">More Insights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {% for post in related_insights %}
+                    {% include "partials/cards/insight_card.html" with insight=post %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</article>
+{% endblock %}

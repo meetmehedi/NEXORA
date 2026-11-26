@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Careers — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}Join NEXORA across engineering, AI/ML research, security, and venture incubation in Bangladesh.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Careers" %}
+        {% include "partials/section_header.html" with eyebrow="CAREERS" title="Build with NEXORA." subtitle="We welcome curious students, engineers, researchers, and security minds ready to turn ideas into real-world impact." %}
+
+        <form method="get" class="mt-8 flex flex-wrap items-center gap-3">
+            <select name="department" aria-label="Filter by department" onchange="this.form.submit()" class="nexora-input w-auto min-w-[180px]">
+                <option value="">All Departments</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}" {% if active_department == dept %}selected{% endif %}>{{ dept }}</option>
+                {% endfor %}
+            </select>
+            <select name="type" aria-label="Filter by employment type" onchange="this.form.submit()" class="nexora-input w-auto min-w-[170px]">
+                <option value="">All Types</option>
+                {% for key, label in job_types %}
+                    <option value="{{ key }}" {% if active_type == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            {% if active_department or active_type %}
+                <a href="{% url 'careers:list' %}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline px-2">Reset</a>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-4">
+    {% if jobs %}
+        {% for job in jobs %}
+            {% include "partials/cards/job_card.html" with job=job %}
+        {% endfor %}
+    {% else %}
+        {% url 'careers:list' as careers_url %}
+        {% include "partials/empty_state.html" with empty_title="No open roles right now" empty_message="We're always glad to meet talented student builders and researchers—reach out via our Contact page." reset_url=careers_url %}
+    {% endif %}
+</section>
+
+{% include "partials/cta_band.html" with cta_title="Don't see a matching role?" cta_subtitle="Send an open application or research collaboration proposal through our contact page." %}
+{% endblock %}

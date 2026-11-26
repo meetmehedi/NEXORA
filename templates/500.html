@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error — {{ site_settings.company_name }}{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden py-24 sm:py-32">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <span class="nexora-badge border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300 mb-6">
+            ERROR 500
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight">
+            Something unexpected happened.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400">
+            Our systems encountered an internal error. Please try again shortly or reach out if the issue persists.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="{% url 'core:home' %}" class="nexora-btn-primary">Return Home</a>
+            <a href="{% url 'contact:index' %}" class="nexora-btn-secondary">Report Issue</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

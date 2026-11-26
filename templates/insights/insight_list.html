@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if active_category %}{{ active_category.name }} — Insights{% elif active_tag %}#{{ active_tag.name }} — Insights{% else %}Insights{% endif %} — {{ site_settings.company_name }}
+{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Insights" %}
+        {% if active_category %}
+            {% include "partials/section_header.html" with eyebrow="CATEGORY" title=active_category.name subtitle=active_category.description %}
+        {% elif active_tag %}
+            {% include "partials/section_header.html" with eyebrow="TOPIC TAG" title=active_tag.name subtitle="Articles tagged with this topic across NEXORA." %}
+        {% else %}
+            {% include "partials/section_header.html" with eyebrow="INSIGHTS" title="Notes, engineering deep-dives &amp; essays." subtitle="Perspectives from our labs, engineering builds, security practice, and student venture ecosystem." %}
+        {% endif %}
+
+        <!-- Search & Category Pills -->
+        <div class="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{% url 'insights:list' %}"
+                   class="nexora-badge {% if not active_category and not active_tag %}border-indigo-500 bg-indigo-600 text-white{% else %}border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500{% endif %}">
+                    All
+                </a>
+                {% for cat in categories %}
+                    <a href="{{ cat.get_absolute_url }}"
+                       class="nexora-badge {% if active_category.pk == cat.pk %}border-indigo-500 bg-indigo-600 text-white{% else %}border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500{% endif %}">
+                        {{ cat.name }}
+                    </a>
+                {% endfor %}
+            </div>
+
+            <form method="get" action="{% url 'insights:list' %}" class="flex gap-2 w-full lg:w-auto">
+                <input type="search" name="q" value="{{ query }}" placeholder="Search articles..." aria-label="Search insights" class="nexora-input sm:w-64">
+                <button type="submit" class="nexora-btn-primary py-2.5 px-4">Search</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+    {% if insights %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for insight in insights %}
+                {% include "partials/cards/insight_card.html" with insight=insight %}
+            {% endfor %}
+        </div>
+        {% include "partials/pagination.html" %}
+    {% else %}
+        {% url 'insights:list' as insights_url %}
+        {% include "partials/empty_state.html" with empty_title="No insights published yet" empty_message="No articles matched your criteria, or new insights are coming soon." reset_url=insights_url %}
+    {% endif %}
+
+    {% if tags %}
+        <div class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <p class="text-xs font-mono uppercase tracking-wider text-slate-500 mb-3">Browse by tag</p>
+            <div class="flex flex-wrap gap-2">
+                {% for tag in tags %}
+                    <a href="{% url 'insights:tag' slug=tag.slug %}"
+                       class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1 text-xs font-mono text-slate-600 dark:text-slate-300 hover:border-indigo-500 hover:text-indigo-500 transition">
+                        #{{ tag.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

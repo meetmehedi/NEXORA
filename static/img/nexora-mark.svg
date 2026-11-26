@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="nexoraAura" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="#0E1325" stroke="url(#nexoraAura)" stroke-width="2"/>
+  <path d="M12 28V12L20 22L28 12V28" stroke="url(#nexoraAura)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="12" r="2.2" fill="#38BDF8"/>
+</svg>

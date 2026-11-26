@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load cache %}
+
+{% block title %}{{ site_settings.default_seo_title }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="aura-grid-bg absolute inset-0 opacity-40 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-4xl">
+            <div class="inline-flex items-center gap-2 nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-6">
+                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
+                <span>NEXT + AURA &middot; BANGLADESH</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+                {{ site_settings.tagline|default:"Building What's Next." }}
+            </h1>
+
+            <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                An independent, student-founded innovation company based in Bangladesh. We unite
+                <span class="text-slate-900 dark:text-white font-semibold">research, engineering, security, and venture building</span>
+                — delivering high-trust work for clients while shipping our own products.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+                <a href="{% url 'contact:index' %}" class="nexora-btn-primary">
+                    Work With Us
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="{% url 'products:list' %}" class="nexora-btn-secondary">
+                    Explore Our Products
+                </a>
+                <a href="{% url 'divisions:list' %}" class="text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 px-2 py-2 transition-colors">
+                    4 Operating Divisions &rarr;
+                </a>
+            </div>
+        </div>
+
+        <!-- Dual Business Model Strip -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="nexora-card p-6 sm:p-7 flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+                    {% include "partials/icon.html" with name="cpu" class="h-5 w-5" %}
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pillar 01 &middot; Client Engagements</span>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Research, Engineering &amp; Security Services</h2>
+                    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                        Custom software &amp; ETL systems, applied AI/ML R&amp;D, security assessments, and technical MVP co-building for partner teams.
+                    </p>
+                </div>
+            </div>
+            <div class="nexora-card p-6 sm:p-7 flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                    {% include "partials/icon.html" with name="rocket" class="h-5 w-5" %}
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">Pillar 02 &middot; In-House Ventures</span>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Independent Products &amp; Publications</h2>
+                    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                        SaaS platforms, developer &amp; security tools, open research outputs, and student-led ventures incubated inside NEXORA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Divisions Overview -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {% include "partials/section_header.html" with eyebrow="OUR STRUCTURE" title="Four divisions, one ecosystem." subtitle="Every discipline collaborates under NEXORA—connecting empirical research with production systems, security, and entrepreneurship." %}
+        <a href="{% url 'divisions:list' %}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            All divisions &rarr;
+        </a>
+    </div>
+
+    {% cache 300 home_divisions %}
+    {% if divisions %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for division in divisions %}
+                {% include "partials/cards/division_card.html" with division=division %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="No divisions published yet" empty_message="NEXORA divisions can be published from the admin panel." %}
+    {% endif %}
+    {% endcache %}
+</section>
+
+<!-- Featured Products -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {% include "partials/section_header.html" with eyebrow="OWN PRODUCTS" title="Built inside NEXORA." subtitle="Software tools, research platforms, and venture prototypes crafted by our teams." %}
+        <a href="{% url 'products:list' %}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            View all products &rarr;
+        </a>
+    </div>
+
+    {% if featured_products %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for product in featured_products %}
+                {% include "partials/cards/product_card.html" with product=product %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="No products published yet" empty_message="Our upcoming products and betas will appear here soon." %}
+    {% endif %}
+</section>
+
+<!-- Featured Projects / Case Studies -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {% include "partials/section_header.html" with eyebrow="CASE STUDIES" title="Selected engineering &amp; security work." subtitle="How we approach complex systems, data pipelines, and security hardening." %}
+        <a href="{% url 'projects:list' %}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            All case studies &rarr;
+        </a>
+    </div>
+
+    {% if featured_projects %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in featured_projects %}
+                {% include "partials/cards/project_card.html" with project=project %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="No case studies published yet" empty_message="Verified engineering and security case studies will appear here." %}
+    {% endif %}
+</section>
+
+<!-- Research Highlights -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        {% include "partials/section_header.html" with eyebrow="NEXORA LABS" title="Research highlights." subtitle="Papers, technical reports, and ongoing empirical studies." %}
+        <a href="{% url 'research:list' %}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            Research archive &rarr;
+        </a>
+    </div>
+
+    {% if recent_publications %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for pub in recent_publications %}
+                {% include "partials/cards/publication_card.html" with pub=pub %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% include "partials/empty_state.html" with empty_title="No publications yet" empty_message="Accepted papers and ongoing technical studies from NEXORA Labs will appear here." %}
+    {% endif %}
+</section>
+
+<!-- Core Values -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="mb-10">
+        {% include "partials/section_header.html" with eyebrow="CORE VALUES" title="Principles that guide every build." subtitle="Decisions anchored in evidence, shared craftsmanship, and responsible engineering." %}
+    </div>
+
+    {% cache 300 home_values %}
+    {% if values %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {% for val in values %}
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        {% include "partials/icon.html" with name=val.icon class="h-5 w-5" %}
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">{{ val.title }}</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{{ val.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% endcache %}
+</section>
+
+{% if partners %}
+<!-- Partners / Affiliations -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <p class="text-center text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
+        Partners &amp; Affiliations
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-6">
+        {% for partner in partners %}
+            <a {% if partner.website_url %}href="{{ partner.website_url }}" target="_blank" rel="noopener noreferrer"{% endif %}
+               class="nexora-card px-5 py-3 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/40">
+                {% if partner.logo %}
+                    <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy" class="h-7 w-auto object-contain">
+                {% endif %}
+                <span>{{ partner.name }}</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

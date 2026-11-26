@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Products &amp; Ventures — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}Discover in-house SaaS platforms, developer tools, security kits, and student ventures built by NEXORA.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Products" %}
+        {% include "partials/section_header.html" with eyebrow="OWN PRODUCTS" title="Products &amp; Venture Portfolio" subtitle="Software platforms, R&D prototypes, and security toolkits built inside NEXORA." %}
+
+        <!-- Filters -->
+        <form method="get" class="mt-8 flex flex-wrap items-center gap-3">
+            <select name="division" aria-label="Filter by division" onchange="this.form.submit()" class="nexora-input w-auto min-w-[180px]">
+                <option value="">All Divisions</option>
+                {% for div in divisions %}
+                    <option value="{{ div.slug }}" {% if active_division == div.slug %}selected{% endif %}>{{ div.name }}</option>
+                {% endfor %}
+            </select>
+            <select name="status" aria-label="Filter by status" onchange="this.form.submit()" class="nexora-input w-auto min-w-[170px]">
+                <option value="">All Statuses</option>
+                {% for key, label in status_choices %}
+                    <option value="{{ key }}" {% if active_status == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            {% if active_division or active_status %}
+                <a href="{% url 'products:list' %}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline px-2">Clear filters</a>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+    {% if products %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for product in products %}
+                {% include "partials/cards/product_card.html" with product=product %}
+            {% endfor %}
+        </div>
+    {% else %}
+        {% url 'products:list' as products_url %}
+        {% include "partials/empty_state.html" with empty_title="No products found" empty_message="No products match the selected filter yet." reset_url=products_url %}
+    {% endif %}
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

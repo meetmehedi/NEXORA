@@ -1,0 +1,14 @@
+<div class="nexora-card p-10 text-center">
+    <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-500">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7m16 0v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5m16 0h-2.586a1 1 0 0 0-.707.293l-2.414 2.414a1 1 0 0 1-.707.293h-3.172a1 1 0 0 1-.707-.293l-2.414-2.414A1 1 0 0 0 6.586 13H4"/>
+        </svg>
+    </div>
+    <h3 class="font-display text-lg font-semibold text-slate-900 dark:text-white">{{ empty_title|default:"Nothing here yet" }}</h3>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+        {{ empty_message|default:"Content is being curated and will appear here soon." }}
+    </p>
+    {% if reset_url %}
+        <a href="{{ reset_url }}" class="mt-5 nexora-btn-secondary">Reset Filters</a>
+    {% endif %}
+</div>

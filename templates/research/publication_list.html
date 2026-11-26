@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Research &amp; Publications — {{ site_settings.company_name }}{% endblock %}
+{% block meta_description %}Publications, technical reports, and ongoing research initiatives from NEXORA Labs.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80 py-16">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% include "partials/breadcrumbs.html" with current_label="Research & Publications" %}
+        {% include "partials/section_header.html" with eyebrow="NEXORA LABS" title="Research &amp; Publications" subtitle="Empirical research, technical reports, and active studies across AI/ML, systems, and security." %}
+
+        <!-- Filter Bar -->
+        <form method="get"
+              action="{% url 'research:list' %}"
+              hx-get="{% url 'research:list' %}"
+              hx-target="#publication-results"
+              hx-push-url="true"
+              hx-trigger="change from:select, submit"
+              class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="search" name="q" value="{{ query }}" placeholder="Search title, author, venue..."
+                   aria-label="Search publications" class="nexora-input lg:col-span-2">
+
+            <select name="year" aria-label="Filter by year" class="nexora-input">
+                <option value="">All Years</option>
+                {% for yr in years %}
+                    <option value="{{ yr }}" {% if active_year == yr|stringformat:"s" %}selected{% endif %}>{{ yr }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="status" aria-label="Filter by status" class="nexora-input">
+                <option value="">All Statuses</option>
+                {% for key, label in status_choices %}
+                    <option value="{{ key }}" {% if active_status == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="flex gap-2">
+                <select name="tag" aria-label="Filter by tag" class="nexora-input flex-1">
+                    <option value="">All Topics</option>
+                    {% for t in tags %}
+                        <option value="{{ t.slug }}" {% if active_tag == t.slug %}selected{% endif %}>{{ t.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="nexora-btn-primary px-4 py-2.5">Filter</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section id="publication-results" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+    {% include "research/_publication_results.html" %}
+</section>
+
+{% include "partials/cta_band.html" %}
+{% endblock %}

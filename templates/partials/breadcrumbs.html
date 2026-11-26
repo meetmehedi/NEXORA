@@ -1,0 +1,11 @@
+<nav class="flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-6" aria-label="Breadcrumb">
+    <a href="{% url 'core:home' %}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+    {% if parent_label and parent_url %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ parent_url }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">{{ parent_label }}</a>
+    {% endif %}
+    {% if current_label %}
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-900 dark:text-slate-200 truncate max-w-[260px]">{{ current_label }}</span>
+    {% endif %}
+</nav>

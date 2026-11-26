@@ -1,0 +1,26 @@
+<article class="nexora-card-hover p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal">
+    <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-2">
+            <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">{{ job.get_job_type_display }}</span>
+            <span class="text-slate-500 dark:text-slate-400">{{ job.department }}</span>
+            <span class="text-slate-400">&middot;</span>
+            <span class="text-slate-500 dark:text-slate-400">{{ job.location }}</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+            <a href="{{ job.get_absolute_url }}" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                {{ job.title }}
+            </a>
+        </h3>
+        {% if job.deadline %}
+            <p class="mt-1.5 text-xs text-slate-500">Application deadline: {{ job.deadline|date:"M d, Y" }}</p>
+        {% endif %}
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+        {% if not job.is_open %}
+            <span class="nexora-badge border-slate-400/30 bg-slate-500/10 text-slate-500">Closed</span>
+        {% endif %}
+        <a href="{{ job.get_absolute_url }}" class="nexora-btn-secondary py-2 px-4 text-xs">
+            View Role &rarr;
+        </a>
+    </div>
+</article>
