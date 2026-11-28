@@ -26,7 +26,7 @@ class JobOpening(TimeStampedModel, PublishableModel, OrderedModel):
         default=JobType.INTERNSHIP,
         db_index=True,
     )
-    location = models.CharField(max_length=150, default="Dhaka / Remote (Bangladesh)")
+    location = models.CharField(max_length=150, default="Remote / Global")
     description = CKEditor5Field("Role Description", config_name="extends")
     requirements = CKEditor5Field("Requirements", config_name="default")
     apply_email = models.EmailField(blank=True)

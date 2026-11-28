@@ -38,7 +38,7 @@ class Command(BaseCommand):
         settings_obj.company_name = "NEXORA"
         settings_obj.tagline = "Building What's Next."
         settings_obj.mission = (
-            "To empower the next generation of innovators through technology, research "
+            "To empower innovators worldwide through technology, research "
             "and entrepreneurship, transforming ambitious ideas into solutions that create "
             "meaningful global impact."
         )
@@ -47,15 +47,15 @@ class Command(BaseCommand):
             "technologies, businesses and solutions that shape the future."
         )
         settings_obj.contact_email = "hello@nexora.example"
-        settings_obj.phone = "+880 1700-000000 (Placeholder)"
-        settings_obj.address = "Dhaka, Bangladesh (Placeholder Office Address)"
+        settings_obj.phone = "+1 000-000-0000 (Placeholder)"
+        settings_obj.address = "Global Operations (Placeholder Office Address)"
         settings_obj.footer_text = (
-            "NEXORA — Independent, student-founded innovation company based in Bangladesh."
+            "NEXORA — Global innovation company delivering research, ML, full stack, ETL, DevOps & automation solutions."
         )
         settings_obj.default_seo_title = "NEXORA — Building What's Next."
         settings_obj.default_seo_description = (
-            "Independent, student-founded innovation company based in Bangladesh building "
-            "research, engineering, security, and ventures."
+            "Global innovation company delivering research, ML-integrated projects, full stack development, "
+            "ETL, DevOps, CI/CD, and automation solutions worldwide."
         )
         settings_obj.save()
 
@@ -117,10 +117,10 @@ class Command(BaseCommand):
             {
                 "name": "NEXORA Ventures",
                 "slug": "nexora-ventures",
-                "short_description": "Student startup incubation, venture building, and technical entrepreneurship.",
+                "short_description": "Venture building, product incubation, and technical entrepreneurship.",
                 "long_description": (
-                    "<p><strong>NEXORA Ventures</strong> empowers student founders and young builders in "
-                    "Bangladesh to take early ideas from validation and prototype to sustainable ventures.</p>"
+                    "<p><strong>NEXORA Ventures</strong> empowers founders and builders worldwide to take "
+                    "early ideas from validation and prototype to sustainable ventures.</p>"
                 ),
                 "icon": "rocket",
                 "accent_color": "#FB923C",
@@ -138,45 +138,77 @@ class Command(BaseCommand):
             tag, _ = Tag.objects.get_or_create(name=tag_name)
             tags_map[tag_name] = tag
 
-        # 5. Services (clearly marked placeholder copy)
+        # 5. Services (covering all global NEXORA offerings)
         services_data = [
             (
                 "nexora-labs",
-                "Applied AI & ML Prototyping",
-                "applied-ai-ml-prototyping",
-                "[Placeholder] Feasibility studies, model evaluation, and custom ML proof-of-concepts.",
-                "flask",
+                "Research & Empirical R&D",
+                "research-empirical-rd",
+                "Applied scientific and technical research, literature synthesis, reproducible experiments, and publication-grade benchmarks.",
+                "microscope",
                 1,
             ),
             (
+                "nexora-labs",
+                "ML-Integrated Projects",
+                "ml-integrated-projects",
+                "Custom machine learning models, LLM/RAG workflows, computer vision, NLP, and production ML integration.",
+                "cpu",
+                2,
+            ),
+            (
                 "nexora-systems",
-                "Full-Stack Web & SaaS Engineering",
-                "full-stack-web-saas-engineering",
-                "[Placeholder] End-to-end architecture, APIs, and maintainable web platforms.",
+                "Full Stack Development",
+                "full-stack-development",
+                "End-to-end architecture covering modern frontends, resilient backend APIs, database modeling, and cloud deployment.",
                 "code",
                 1,
             ),
             (
                 "nexora-systems",
-                "Data Pipelines & Workflow Automation",
-                "data-pipelines-automation",
-                "[Placeholder] Automated ETL pipelines, reporting workflows, and system integrations.",
-                "database",
+                "Web App Engineering",
+                "web-app-engineering",
+                "High-performance, responsive web applications, SaaS platforms, dashboards, and progressive web apps.",
+                "rocket",
                 2,
             ),
             (
+                "nexora-systems",
+                "ETL & Data Pipelines",
+                "etl-data-pipelines",
+                "Fault-tolerant ingestion, transformation, warehouse modeling, and automated analytics pipelines.",
+                "database",
+                3,
+            ),
+            (
+                "nexora-systems",
+                "Workflow & Process Automation",
+                "workflow-process-automation",
+                "Intelligent task automation, API integrations, scheduled bots, and operational workflow orchestration.",
+                "sparkles",
+                4,
+            ),
+            (
                 "nexora-secure",
-                "Application & Infrastructure Security Assessment",
-                "application-security-assessment",
-                "[Placeholder] Structured vulnerability assessments, threat modeling, and remediation guidance.",
+                "DevOps & Cloud Infrastructure",
+                "devops-cloud-infrastructure",
+                "Containerization with Docker/Kubernetes, infrastructure-as-code, observability, and hardened cloud deployments.",
                 "shield",
                 1,
             ),
             (
+                "nexora-secure",
+                "CI/CD Pipeline Automation",
+                "cicd-pipeline-automation",
+                "Automated build, test, security scanning, and zero-downtime deployment pipelines for rapid, reliable releases.",
+                "cpu",
+                2,
+            ),
+            (
                 "nexora-ventures",
-                "Technical MVP Co-Building & Incubation",
-                "mvp-co-building-incubation",
-                "[Placeholder] Helping student-led teams ship first prototypes and validate venture hypotheses.",
+                "End-to-End Project Delivery",
+                "end-to-end-project-delivery",
+                "Dedicated technical project scoping, MVP co-building, architecture design, and launch support for global clients.",
                 "rocket",
                 1,
             ),
@@ -188,7 +220,7 @@ class Command(BaseCommand):
                     "division": divisions[div_slug],
                     "title": title,
                     "summary": summary,
-                    "details": f"<p>{summary} Replace this placeholder description via NEXORA Admin.</p>",
+                    "details": f"<p>{summary}</p>",
                     "icon": icon,
                     "order": order,
                     "is_published": True,
@@ -227,7 +259,7 @@ class Command(BaseCommand):
             {
                 "name": "CampusLaunchpad (Placeholder)",
                 "slug": "campuslaunchpad-placeholder",
-                "tagline": "[Placeholder] Collaborative venture toolkit for university founders in Bangladesh.",
+                "tagline": "[Placeholder] Collaborative venture toolkit for founders worldwide.",
                 "status": Product.Status.IDEA,
                 "division": divisions["nexora-ventures"],
                 "is_featured": False,
@@ -373,16 +405,16 @@ class Command(BaseCommand):
         )
 
         insight1, _ = Insight.objects.update_or_create(
-            slug="building-nexora-student-founded-innovation-company",
+            slug="building-nexora-global-innovation-company",
             defaults={
-                "title": "[Placeholder] Why We Started NEXORA: Research, Engineering & Ventures from Bangladesh",
+                "title": "[Placeholder] Why We Started NEXORA: Research, Engineering & Ventures for the World",
                 "author": founder,
                 "category": cat_eng,
                 "excerpt": "Placeholder introduction to NEXORA's dual model of delivering client engineering and building independent products.",
                 "body": (
-                    "<p><strong>Placeholder Article:</strong> NEXORA was founded on a simple conviction—young "
-                    "builders in Bangladesh can do rigorous research, reliable engineering, security work, and "
-                    "venture creation under one roof.</p>"
+                    "<p><strong>Placeholder Article:</strong> NEXORA was founded on a simple conviction—ambitious "
+                    "builders can do rigorous research, reliable engineering, and "
+                    "venture creation under one roof, serving clients globally.</p>"
                     "<h2>Client Services Meets Product Building</h2>"
                     "<p>Replace this placeholder article with your real launch story via NEXORA Admin.</p>"
                 ),
@@ -416,7 +448,7 @@ class Command(BaseCommand):
                 "title": "[Placeholder] Software Engineering Intern (Python / Django)",
                 "department": "NEXORA Systems",
                 "job_type": JobOpening.JobType.INTERNSHIP,
-                "location": "Dhaka / Hybrid (Bangladesh)",
+                "location": "Remote / Hybrid",
                 "description": "<p>[Placeholder] Work alongside our engineering team on backend APIs, data pipelines, and internal SaaS products.</p>",
                 "requirements": "<ul><li>Solid Python fundamentals</li><li>Curiosity for clean web architecture and testing</li></ul>",
                 "apply_email": "careers@nexora.example",
@@ -432,7 +464,7 @@ class Command(BaseCommand):
                 "title": "[Placeholder] Undergraduate Research Fellow — AI / ML",
                 "department": "NEXORA Labs",
                 "job_type": JobOpening.JobType.PART_TIME,
-                "location": "Remote (Bangladesh)",
+                "location": "Remote",
                 "description": "<p>[Placeholder] Collaborate with NEXORA Labs on applied machine learning experiments and literature synthesis.</p>",
                 "requirements": "<ul><li>Familiarity with PyTorch or scikit-learn</li><li>Strong academic writing interest</li></ul>",
                 "apply_email": "research@nexora.example",
@@ -454,7 +486,7 @@ class Command(BaseCommand):
             },
         )
         FAQ.objects.update_or_create(
-            question="How can researchers or student founders collaborate with NEXORA?",
+            question="How can researchers or founders collaborate with NEXORA?",
             defaults={
                 "answer": "Use the Contact form and select 'Research collaboration' or 'Partnership'—our Labs or Ventures team will follow up directly.",
                 "category": "Collaboration",

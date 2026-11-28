@@ -64,10 +64,10 @@ class AboutView(TemplateView):
         ctx["milestones"] = [
             {
                 "period": "Origin (Placeholder)",
-                "title": "Founded by Student Innovators in Bangladesh",
+                "title": "Founded to Serve Global Innovation",
                 "description": (
-                    "NEXORA began as an independent initiative uniting student researchers, "
-                    "software engineers, and security practitioners around a shared ambition."
+                    "NEXORA began as an independent initiative uniting researchers, "
+                    "full-stack engineers, ML practitioners, and DevOps specialists around a shared ambition."
                 ),
             },
             {

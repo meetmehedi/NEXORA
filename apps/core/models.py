@@ -91,7 +91,7 @@ class SiteSettings(TimeStampedModel):
     )
     contact_email = models.EmailField(default="hello@nexora.example")
     phone = models.CharField(max_length=40, blank=True)
-    address = models.TextField(blank=True, default="Dhaka, Bangladesh")
+    address = models.TextField(blank=True, default="Global Operations (Remote-First)")
     linkedin_url = models.URLField(blank=True)
     github_url = models.URLField(blank=True)
     facebook_url = models.URLField(blank=True)
@@ -99,7 +99,7 @@ class SiteSettings(TimeStampedModel):
     youtube_url = models.URLField(blank=True)
     footer_text = models.CharField(
         max_length=255,
-        default="Independent, student-founded innovation company based in Bangladesh.",
+        default="Global innovation company delivering research, ML, full stack, ETL, DevOps & automation.",
     )
     default_seo_title = models.CharField(
         max_length=160,
@@ -107,8 +107,8 @@ class SiteSettings(TimeStampedModel):
     )
     default_seo_description = models.TextField(
         default=(
-            "NEXORA is an independent, student-founded innovation company based in Bangladesh "
-            "building research, engineering, security, and ventures."
+            "NEXORA is a global innovation company delivering research, ML-integrated projects, "
+            "full stack development, web apps, ETL, DevOps, CI/CD, and automation worldwide."
         )
     )
     default_og_image = models.ImageField(

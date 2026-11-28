@@ -5,64 +5,138 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80">
+<section class="hero-section relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80">
     <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
-    <div class="aura-grid-bg absolute inset-0 opacity-40 pointer-events-none"></div>
+    <div class="hero-light-beam" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-indigo" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-sky" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-amber" aria-hidden="true"></div>
+    <div class="aura-grid-bg aura-grid-animated absolute inset-0 opacity-40 pointer-events-none"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
-        <div class="max-w-4xl">
-            <div class="inline-flex items-center gap-2 nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-6">
-                <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-                <span>NEXT + AURA &middot; BANGLADESH</span>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
+        <div class="max-w-3xl mx-auto text-center">
+            <div data-hero-stagger="1" class="inline-flex items-center gap-2 nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-6">
+                <span class="h-2 w-2 rounded-full bg-sky-400 nexora-badge-dot"></span>
+                <span>NEXT + AURA &middot; WORLDWIDE</span>
             </div>
 
-            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
-                {{ site_settings.tagline|default:"Building What's Next." }}
+            <h1 data-hero-stagger="2" class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+                <span class="aura-gradient-animated">{{ site_settings.tagline|default:"Building What's Next." }}</span>
             </h1>
 
-            <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                An independent, student-founded innovation company based in Bangladesh. We unite
-                <span class="text-slate-900 dark:text-white font-semibold">research, engineering, security, and venture building</span>
-                — delivering high-trust work for clients while shipping our own products.
+            <p data-hero-stagger="3" class="mt-6 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                A global innovation company delivering end-to-end technology solutions. We unite
+                <span class="text-slate-900 dark:text-white font-semibold">Research, ML, Full Stack Development, ETL, DevOps, CI/CD &amp; Automation</span>
+                — engineering high-trust systems for clients worldwide.
             </p>
 
-            <div class="mt-9 flex flex-wrap items-center gap-4">
-                <a href="{% url 'contact:index' %}" class="nexora-btn-primary">
+            <div data-hero-stagger="4" class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="{% url 'contact:index' %}" class="nexora-btn-primary rounded-full px-6 py-3">
                     Work With Us
                     <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="{% url 'products:list' %}" class="nexora-btn-secondary">
+                <a href="{% url 'products:list' %}" class="nexora-btn-secondary rounded-full px-6 py-3">
                     Explore Our Products
-                </a>
-                <a href="{% url 'divisions:list' %}" class="text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 px-2 py-2 transition-colors">
-                    4 Operating Divisions &rarr;
                 </a>
             </div>
         </div>
 
+        <!-- Animated Ecosystem Circuit Hub -->
+        <div data-hero-stagger="5" class="circuit-hub-stage relative mt-14 mx-auto max-w-5xl">
+            <!-- SVG Circuit Traces (Desktop / Tablet) -->
+            <svg class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 310" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Left Top -> Center -->
+                <path class="circuit-trace-base" d="M 110 55 L 310 55 L 370 135 L 455 135" />
+                <path class="circuit-trace-pulse circuit-pulse-indigo circuit-delay-1" d="M 110 55 L 310 55 L 370 135 L 455 135" />
+
+                <!-- Left Mid -> Center -->
+                <path class="circuit-trace-base" d="M 85 155 L 450 155" />
+                <path class="circuit-trace-pulse circuit-pulse-sky circuit-delay-2" d="M 85 155 L 450 155" />
+
+                <!-- Left Bottom -> Center -->
+                <path class="circuit-trace-base" d="M 135 255 L 330 255 L 385 175 L 455 175" />
+                <path class="circuit-trace-pulse circuit-pulse-amber circuit-delay-3" d="M 135 255 L 330 255 L 385 175 L 455 175" />
+
+                <!-- Right Top -> Center -->
+                <path class="circuit-trace-base" d="M 890 55 L 690 55 L 630 135 L 545 135" />
+                <path class="circuit-trace-pulse circuit-pulse-amber circuit-delay-4" d="M 890 55 L 690 55 L 630 135 L 545 135" />
+
+                <!-- Right Mid -> Center -->
+                <path class="circuit-trace-base" d="M 915 155 L 550 155" />
+                <path class="circuit-trace-pulse circuit-pulse-indigo circuit-delay-5" d="M 915 155 L 550 155" />
+
+                <!-- Right Bottom -> Center -->
+                <path class="circuit-trace-base" d="M 865 255 L 670 255 L 615 175 L 545 175" />
+                <path class="circuit-trace-pulse circuit-pulse-sky circuit-delay-6" d="M 865 255 L 670 255 L 615 175 L 545 175" />
+            </svg>
+
+            <!-- Central NEXORA Core Chip -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+                <div class="relative flex items-center justify-center">
+                    <span class="circuit-core-ring absolute h-28 w-28 rounded-3xl border border-indigo-400/50" aria-hidden="true"></span>
+                    <div class="relative h-24 w-24 rounded-2xl border border-indigo-500/50 bg-slate-900/95 dark:bg-[#0E1325]/95 shadow-aura backdrop-blur-xl flex flex-col items-center justify-center gap-1">
+                        <span class="font-display text-xl font-bold tracking-wider aura-gradient-animated">NX</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">CORE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Satellite Nodes (Desktop / Tablet) -->
+            <a href="{% url 'divisions:list' %}" class="hidden sm:flex circuit-node circuit-node-d1 circuit-pos-1 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-indigo-500 shadow-card group" title="NEXORA Labs — Research">
+                {% include "partials/icon.html" with name="cpu" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Labs</span>
+            </a>
+
+            <a href="{% url 'services:list' %}" class="hidden sm:flex circuit-node circuit-node-d2 circuit-pos-2 absolute -translate-y-1/2 h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-sky-400 shadow-card group" title="NEXORA Systems — Engineering">
+                {% include "partials/icon.html" with name="code" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Systems</span>
+            </a>
+
+            <a href="{% url 'projects:list' %}" class="hidden sm:flex circuit-node circuit-node-d3 circuit-pos-3 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-amber-400 shadow-card group" title="NEXORA Secure — Security">
+                {% include "partials/icon.html" with name="shield" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Secure</span>
+            </a>
+
+            <a href="{% url 'products:list' %}" class="hidden sm:flex circuit-node circuit-node-d4 circuit-pos-4 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-amber-400 shadow-card group" title="NEXORA Ventures — Products">
+                {% include "partials/icon.html" with name="rocket" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Ventures</span>
+            </a>
+
+            <a href="{% url 'research:list' %}" class="hidden sm:flex circuit-node circuit-node-d5 circuit-pos-5 absolute -translate-y-1/2 h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-indigo-400 shadow-card group" title="Publications &amp; R&amp;D">
+                {% include "partials/icon.html" with name="microscope" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Research</span>
+            </a>
+
+            <a href="{% url 'insights:list' %}" class="hidden sm:flex circuit-node circuit-node-d6 circuit-pos-6 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-sky-400 shadow-card group" title="Engineering Insights">
+                {% include "partials/icon.html" with name="database" class="h-6 w-6" %}
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Insights</span>
+            </a>
+        </div>
+
         <!-- Dual Business Model Strip -->
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="nexora-card p-6 sm:p-7 flex items-start gap-4">
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div data-hero-stagger="5" class="nexora-card nexora-card-hover p-6 sm:p-7 flex items-start gap-4">
                 <div class="h-10 w-10 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
                     {% include "partials/icon.html" with name="cpu" class="h-5 w-5" %}
                 </div>
                 <div>
                     <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pillar 01 &middot; Client Engagements</span>
-                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Research, Engineering &amp; Security Services</h2>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Full Stack, ML, DevOps &amp; ETL Services</h2>
                     <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-                        Custom software &amp; ETL systems, applied AI/ML R&amp;D, security assessments, and technical MVP co-building for partner teams.
+                        Full stack web apps, ML-integrated projects, ETL pipelines, DevOps &amp; CI/CD automation, and applied research for global clients.
                     </p>
                 </div>
             </div>
-            <div class="nexora-card p-6 sm:p-7 flex items-start gap-4">
+            <div data-hero-stagger="6" class="nexora-card nexora-card-hover p-6 sm:p-7 flex items-start gap-4">
                 <div class="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
                     {% include "partials/icon.html" with name="rocket" class="h-5 w-5" %}
                 </div>
                 <div>
                     <span class="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">Pillar 02 &middot; In-House Ventures</span>
-                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Independent Products &amp; Publications</h2>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Independent Products &amp; Automation Tools</h2>
                     <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-                        SaaS platforms, developer &amp; security tools, open research outputs, and student-led ventures incubated inside NEXORA.
+                        SaaS platforms, automation frameworks, developer tools, open research outputs, and ventures incubated inside NEXORA.
                     </p>
                 </div>
             </div>
@@ -73,7 +147,7 @@
 <!-- Divisions Overview -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        {% include "partials/section_header.html" with eyebrow="OUR STRUCTURE" title="Four divisions, one ecosystem." subtitle="Every discipline collaborates under NEXORA—connecting empirical research with production systems, security, and entrepreneurship." %}
+        {% include "partials/section_header.html" with eyebrow="OUR STRUCTURE" title="Nine services, one ecosystem." subtitle="Every discipline collaborates under NEXORA—connecting research, full stack development, ML, ETL, DevOps, and automation worldwide." %}
         <a href="{% url 'divisions:list' %}" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
             All divisions &rarr;
         </a>
@@ -90,6 +164,243 @@
         {% include "partials/empty_state.html" with empty_title="No divisions published yet" empty_message="NEXORA divisions can be published from the admin panel." %}
     {% endif %}
     {% endcache %}
+</section>
+
+<!-- Bento Ecosystem Showcase (Video 00:00–00:05) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-4">
+            NEXORA PLATFORM
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Unleash your product&rsquo;s full potential
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Bento Top Left (7 cols) -->
+        <div class="lg:col-span-7 bento-card-tall nexora-card-hover p-6 sm:p-8 flex flex-col justify-between overflow-hidden reveal">
+            <div class="relative z-10 max-w-md">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Low-latency systems &amp; ML pipelines</h3>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Production backends, ETL pipelines, ML workflows, and DevOps automation engineered for speed and reliability.
+                </p>
+            </div>
+            <div class="bento-well relative mt-6 h-24 rounded-xl border border-slate-200/70 dark:border-slate-800/80 overflow-hidden flex items-center px-5">
+                <div class="aura-grid-bg aura-grid-animated absolute inset-0 opacity-30"></div>
+                <div class="relative flex items-center gap-3 text-xs font-mono text-sky-300">
+                    <span class="h-2.5 w-2.5 rounded-full bg-sky-400 nexora-badge-dot"></span>
+                    <span>PIPELINE LATENCY &lt; 30ms &middot; 99.98% UPTIME</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bento Top Right (5 cols) -->
+        <div class="lg:col-span-5 bento-card-tall nexora-card-hover p-6 sm:p-8 flex flex-col justify-between overflow-hidden reveal">
+            <div class="bento-well relative mx-auto my-4 h-24 w-24 rounded-2xl border border-indigo-500/40 flex items-center justify-center shadow-aura">
+                <span class="circuit-core-ring absolute h-24 w-24 rounded-2xl border border-sky-400/40" aria-hidden="true"></span>
+                <span class="font-display text-xl font-bold aura-gradient-animated">NX</span>
+            </div>
+            <div class="relative z-10">
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Single ecosystem for every build</h3>
+                <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                    Research, ML, full stack, ETL, DevOps, and automation unified under one roof.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bento Mid 1 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                {% include "partials/icon.html" with name="shield" class="h-5 w-5" %}
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Security &amp; privacy first</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                RBAC hardening, threat modeling, and zero-trust architecture baked into every delivery.
+            </p>
+        </div>
+
+        <!-- Bento Mid 2 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                {% include "partials/icon.html" with name="database" class="h-5 w-5" %}
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Scalable data &amp; ETL</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Fault-tolerant ingestion, storage, and analytics pipelines built to grow with your workload.
+            </p>
+        </div>
+
+        <!-- Bento Mid 3 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+                {% include "partials/icon.html" with name="microscope" class="h-5 w-5" %}
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Applied AI &amp; custom models</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Empirical R&amp;D, fine-tuned models, and reproducible benchmarks from NEXORA Labs.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Rotating 3D Dotted Global Ecosystem Section -->
+<section class="globe-stage relative border-y border-slate-200/70 dark:border-slate-800/80 bg-slate-950 text-white pt-20 pb-0 mt-20">
+    <div class="globe-aura-rim" aria-hidden="true"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="reveal inline-flex items-center gap-2 nexora-badge border-indigo-400/30 bg-indigo-500/10 text-indigo-300 mb-5">
+            <span class="h-2 w-2 rounded-full bg-amber-400 nexora-badge-dot"></span>
+            <span>GLOBAL ECOSYSTEM</span>
+        </div>
+        <h2 class="reveal font-display text-3xl sm:text-5xl font-bold tracking-tight">
+            Engineered for global scale, delivered worldwide.
+        </h2>
+        <p class="reveal mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+            Connecting research, ML-integrated solutions, full stack platforms, DevOps pipelines, and automation systems across teams worldwide.
+        </p>
+    </div>
+    <div class="relative max-w-5xl mx-auto mt-6 px-4">
+        <canvas id="nexora-globe" class="globe-canvas block cursor-grab active:cursor-grabbing" aria-label="Interactive rotating 3D dotted globe"></canvas>
+    </div>
+</section>
+
+<!-- Interactive Capabilities Playground + Use Cases (Light Contrast Band, Video 00:11–00:19) -->
+<section class="bg-slate-50 text-slate-900 border-y border-slate-200 py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                Experience it now
+            </h2>
+            <p class="mt-3 text-slate-600 text-base">
+                Explore how NEXORA&rsquo;s services span research, ML, full stack development, ETL, DevOps, CI/CD, and automation.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <span class="chevron-flow hidden sm:inline text-xs font-mono tracking-widest text-slate-400">&lsaquo;&lsaquo;&lsaquo;</span>
+                <div class="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+                    <span class="h-7 w-7 rounded-full bg-indigo-500/10 text-indigo-600 inline-flex items-center justify-center">{% include "partials/icon.html" with name="cpu" class="h-4 w-4" %}</span>
+                    <span class="h-7 w-7 rounded-full bg-sky-500/10 text-sky-600 inline-flex items-center justify-center">{% include "partials/icon.html" with name="code" class="h-4 w-4" %}</span>
+                    <span class="h-7 w-7 rounded-full bg-amber-500/10 text-amber-600 inline-flex items-center justify-center">{% include "partials/icon.html" with name="shield" class="h-4 w-4" %}</span>
+                    <span class="h-7 w-7 rounded-full bg-emerald-500/10 text-emerald-600 inline-flex items-center justify-center">{% include "partials/icon.html" with name="rocket" class="h-4 w-4" %}</span>
+                </div>
+                <span class="chevron-flow hidden sm:inline text-xs font-mono tracking-widest text-slate-400">&rsaquo;&rsaquo;&rsaquo;</span>
+            </div>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-card reveal">
+            <div class="text-center max-w-xl mx-auto">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 mb-4">
+                    {% include "partials/icon.html" with name="rocket" class="h-5 w-5" %}
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+                    Discover the NEXORA Ecosystem
+                </h3>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                <button type="button" data-realm-btn data-realm-tag="Research &amp; ML" data-realm-prompt="Build an ML-integrated research pipeline with custom models, reproducible benchmarks, and automated evaluation." class="text-left rounded-2xl border border-indigo-500/60 bg-indigo-500/10 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-indigo-600">{% include "partials/icon.html" with name="microscope" class="h-4 w-4" %}</span>
+                        Research &amp; ML Projects
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Applied AI/ML studies, custom model training &amp; research pipelines.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="Full Stack &amp; Web App" data-realm-prompt="Architect a production-ready full stack web application with modern frontend, robust APIs, and scalable backend." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-sky-600">{% include "partials/icon.html" with name="code" class="h-4 w-4" %}</span>
+                        Full Stack Development
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">End-to-end web apps, APIs, SaaS platforms &amp; microservices.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="DevOps &amp; CI/CD" data-realm-prompt="Set up a complete DevOps pipeline with CI/CD automation, containerization, infrastructure-as-code, and monitoring." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-amber-600">{% include "partials/icon.html" with name="shield" class="h-4 w-4" %}</span>
+                        DevOps &amp; CI/CD Pipeline
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Containerization, automated deploys, monitoring &amp; infrastructure.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="ETL &amp; Automation" data-realm-prompt="Build fault-tolerant ETL data pipelines and workflow automation systems that scale with your data." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-emerald-600">{% include "partials/icon.html" with name="database" class="h-4 w-4" %}</span>
+                        ETL &amp; Automation
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Data pipelines, workflow automation &amp; process orchestration.</p>
+                </button>
+            </div>
+
+            <div class="mt-6 max-w-3xl mx-auto flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="realm-active-tag" class="shrink-0 rounded-lg bg-indigo-600/10 text-indigo-600 px-2.5 py-1 text-[11px] font-mono font-semibold">Research &amp; ML</span>
+                    <p id="realm-prompt-text" class="truncate text-xs sm:text-sm text-slate-700 transition-opacity duration-150">
+                        Build an ML-integrated research pipeline with custom models, reproducible benchmarks, and automated evaluation.
+                    </p>
+                </div>
+                <a href="{% url 'contact:index' %}" class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm transition" aria-label="Start this project">&rarr;</a>
+            </div>
+        </div>
+
+        <!-- 3x2 Use-Cases Grid (Video 00:15–00:19) -->
+        <div class="mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="nexora-badge border-slate-300 bg-white text-slate-700 mb-4">
+                    VERSATILE CAPABILITIES
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                    A flexible solution for diverse use cases
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Full Stack Development</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Modern web applications &amp; SPAs</li>
+                        <li>&bull; REST &amp; GraphQL API platforms</li>
+                        <li>&bull; Database design &amp; optimization</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">ML &amp; AI Projects</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Custom model training &amp; fine-tuning</li>
+                        <li>&bull; ML-integrated web applications</li>
+                        <li>&bull; Computer vision &amp; NLP solutions</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">DevOps &amp; CI/CD</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; CI/CD pipeline design &amp; automation</li>
+                        <li>&bull; Docker &amp; Kubernetes orchestration</li>
+                        <li>&bull; Cloud infrastructure &amp; monitoring</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">ETL &amp; Data Pipelines</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Real-time stream ingestion</li>
+                        <li>&bull; Data warehouse &amp; analytics modeling</li>
+                        <li>&bull; Automated reporting pipelines</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Research &amp; Projects</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Reproducible experiment suites</li>
+                        <li>&bull; Technical whitepapers &amp; benchmarks</li>
+                        <li>&bull; End-to-end project delivery</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Automation &amp; Web Apps</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Workflow &amp; process automation</li>
+                        <li>&bull; SaaS product design &amp; launch</li>
+                        <li>&bull; Progressive web applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- Featured Products -->
@@ -194,6 +505,42 @@
     </div>
 </section>
 {% endif %}
+
+<!-- Frequently Asked Questions (Video 00:22–00:23) -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <h2 class="text-center font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-10 reveal">
+        Frequently asked questions
+    </h2>
+    <div class="space-y-3">
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="true" aria-controls="home-faq-1" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>What does NEXORA build and deliver?</span>
+                <span data-faq-chevron class="rotate-180 text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-1" class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                NEXORA delivers end-to-end technology solutions including Research, ML-integrated projects, Full Stack Development, Web Apps, ETL pipelines, DevOps &amp; CI/CD automation, and process automation—serving clients worldwide.
+            </div>
+        </div>
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="home-faq-2" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>Can we engage NEXORA for client engineering or security audits?</span>
+                <span data-faq-chevron class="text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-2" class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Absolutely. We partner with startups and organizations globally for full stack development, ML-integrated solutions, ETL pipelines, DevOps &amp; CI/CD setup, automation projects, and applied research.
+            </div>
+        </div>
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="home-faq-3" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>How do we collaborate or join a NEXORA division?</span>
+                <span data-faq-chevron class="text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-3" class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Reach out through our Contact page to scope a project, or explore open fellowships and engineering roles on our Careers page.
+            </div>
+        </div>
+    </div>
+</section>
 
 {% include "partials/cta_band.html" %}
 {% endblock %}

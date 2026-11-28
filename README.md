@@ -1,7 +1,7 @@
 # NEXORA — Corporate Website & Admin Panel
 
 **Tagline:** *"Building What's Next."*  
-**Positioning:** Independent, student-founded innovation company based in Bangladesh operating across research, engineering, security, and venture building — delivering client services and building in-house products.
+**Positioning:** Global innovation company delivering end-to-end technology solutions — research, ML, full stack development, ETL, DevOps, CI/CD, and automation — serving clients worldwide and building in-house products.
 
 ---
 
@@ -85,11 +85,11 @@ docker compose exec web python manage.py seed_demo --no-input
 |---|---|---|
 | `DEBUG` | Enable debug mode (`False` in prod) | `False` |
 | `SECRET_KEY` | Django cryptographic secret key | *(required)* |
-| `ALLOWED_HOSTS` | Comma-separated hostnames | `nexora.com.bd,www.nexora.com.bd` |
-| `SITE_URL` | Canonical base URL for `robots.txt` / SEO | `https://nexora.com.bd` |
+| `ALLOWED_HOSTS` | Comma-separated hostnames | `nexora.com,www.nexora.com` |
+| `SITE_URL` | Canonical base URL for `robots.txt` / SEO | `https://nexora.com` |
 | `DATABASE_URL` | SQLite or PostgreSQL connection string | `sqlite:///db.sqlite3` |
 | `ADMIN_URL` | Custom admin path | `admin/` (e.g. `nexora-admin/`) |
-| `CSRF_TRUSTED_ORIGINS` | Comma-separated HTTPS origins | `https://nexora.com.bd` |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated HTTPS origins | `https://nexora.com` |
 | `SECURE_SSL_REDIRECT` | Redirect HTTP to HTTPS when `DEBUG=False` | `True` |
 | `EMAIL_BACKEND` | Django email backend | `django.core.mail.backends.smtp.EmailBackend` |
 | `EMAIL_HOST` / `PORT` / `USE_TLS` / `USER` / `PASSWORD` | SMTP credentials | — |
