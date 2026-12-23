@@ -41,6 +41,7 @@ def main() -> None:
 
     # Copy static assets
     shutil.copytree(BASE_DIR / "static", OUTPUT_DIR / "static")
+    (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     routes: list[str] = [
         "/",
