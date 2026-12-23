@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#070913"/>
+  <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 180) rotate(35) scale(480 340)">
+    <stop stop-color="#6366F1" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 440) rotate(15) scale(440 320)">
+    <stop stop-color="#38BDF8" stop-opacity="0.28"/>
+    <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <text x="100" y="275" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="84" font-weight="700" letter-spacing="8">NEXORA</text>
+  <text x="100" y="345" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="36" font-weight="500">Building What's Next.</text>
+  <text x="100" y="410" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="24">Research · Engineering · Security · Ventures — Bangladesh</text>
+</svg>

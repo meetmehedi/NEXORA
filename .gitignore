@@ -14,6 +14,8 @@ db.sqlite3
 db.sqlite3-journal
 media/
 staticfiles/
+_site/
+db_pages.sqlite3
 
 # Environment
 .env

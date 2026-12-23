@@ -1,0 +1,1488 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Building What&#x27;s Next.</title>
+    <meta name="description" content="Global innovation company delivering research, ML-integrated projects, full stack development, ETL, DevOps, CI/CD, and automation solutions worldwide.">
+    <link rel="canonical" href="http://testserver/">
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEXORA">
+    <meta property="og:title" content="NEXORA — Building What&#x27;s Next.">
+    <meta property="og:description" content="Global innovation company delivering research, ML-integrated projects, full stack development, ETL, DevOps, CI/CD, and automation solutions worldwide.">
+    <meta property="og:url" content="http://testserver/">
+    <meta property="og:image" content="http://testserver/static/img/og-default.svg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NEXORA — Building What&#x27;s Next.">
+    <meta name="twitter:description" content="Global innovation company delivering research, ML-integrated projects, full stack development, ETL, DevOps, CI/CD, and automation solutions worldwide.">
+
+    <!-- Favicon -->
+    
+        <link rel="icon" type="image/svg+xml" href="/NEXORA/static/img/favicon.svg">
+    
+
+    <!-- Anti-FOUC Theme Initialization (dark by default) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("nexora-theme");
+                if (saved === "light") {
+                    document.documentElement.classList.remove("dark");
+                } else {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Compiled Tailwind CSS -->
+    <link rel="stylesheet" href="/NEXORA/static/css/main.css">
+    <link rel="stylesheet" href="/NEXORA/static/css/animations.css?v=7">
+
+    <!-- JSON-LD Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NEXORA",
+        "description": "Global innovation company delivering research, ML\u002Dintegrated projects, full stack development, ETL, DevOps, CI/CD, and automation solutions worldwide.",
+        "url": "http://testserver/",
+        "email": "hello@nexora.example",
+        "foundingLocation": {
+            "@type": "Place",
+            "name": "Global"
+        }
+    }
+    </script>
+    
+
+    
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-white">
+        Skip to main content
+    </a>
+
+    
+<header class="sticky top-0 z-40 nexora-glass">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4" aria-label="Main navigation">
+        <!-- Wordmark / Logo -->
+        <a href="/NEXORA/" class="flex items-center gap-2.5 shrink-0 group">
+            
+                <svg class="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="navMarkAura" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6366F1"/>
+                            <stop offset="55%" stop-color="#38BDF8"/>
+                            <stop offset="100%" stop-color="#F59E0B"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="#0E1325" stroke="url(#navMarkAura)" stroke-width="2"/>
+                    <path d="M12 28V12L20 22L28 12V28" stroke="url(#navMarkAura)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="28" cy="12" r="2.2" fill="#38BDF8"/>
+                </svg>
+            
+            <span class="font-display text-lg font-bold tracking-wider text-slate-900 dark:text-white">
+                NEXORA
+            </span>
+        </a>
+
+        <!-- Desktop Links -->
+        
+        <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+            <a href="/NEXORA/about/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">About</a>
+            <a href="/NEXORA/divisions/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Divisions</a>
+            <a href="/NEXORA/services/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Services</a>
+            <a href="/NEXORA/products/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Products</a>
+            <a href="/NEXORA/projects/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Projects</a>
+            <a href="/NEXORA/research/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Research</a>
+            <a href="/NEXORA/team/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Team</a>
+            <a href="/NEXORA/insights/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Insights</a>
+            <a href="/NEXORA/careers/" class="px-3 py-2 rounded-lg transition-colors text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Careers</a>
+        </div>
+        
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+            <button type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white/70 dark:bg-[#151C36] text-slate-700 dark:text-slate-200 hover:border-indigo-500/60 transition">
+                <!-- Sun icon (shown in dark mode to switch to light) -->
+                <svg data-icon-sun class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+                </svg>
+                <!-- Moon icon (shown in light mode to switch to dark) -->
+                <svg data-icon-moon class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+                </svg>
+            </button>
+
+            <a href="/NEXORA/contact/" class="hidden sm:inline-flex items-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 shadow-md shadow-indigo-600/20 transition">
+                Contact Us
+            </a>
+
+            <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                    class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700/80 bg-white/70 dark:bg-[#151C36] text-slate-700 dark:text-slate-200">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1325] px-4 py-4">
+        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+            <a href="/NEXORA/about/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">About</a>
+            <a href="/NEXORA/divisions/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Divisions</a>
+            <a href="/NEXORA/services/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Services</a>
+            <a href="/NEXORA/products/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Products</a>
+            <a href="/NEXORA/projects/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+            <a href="/NEXORA/research/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Research</a>
+            <a href="/NEXORA/team/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Team</a>
+            <a href="/NEXORA/insights/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Insights</a>
+            <a href="/NEXORA/careers/" class="px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Careers</a>
+            <a href="/NEXORA/contact/" class="px-3 py-2.5 rounded-xl bg-indigo-600 text-white text-center">Contact Us</a>
+        </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+</header>
+
+
+    
+
+    <main id="main-content" class="flex-1">
+        
+<!-- Hero Section -->
+<section class="hero-section relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/80">
+    <div class="aura-glow-hero absolute inset-0 pointer-events-none"></div>
+    <div class="hero-light-beam" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-indigo" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-sky" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-amber" aria-hidden="true"></div>
+    <div class="aura-grid-bg aura-grid-animated absolute inset-0 opacity-40 pointer-events-none"></div>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
+        <div class="max-w-3xl mx-auto text-center">
+            <div data-hero-stagger="1" class="inline-flex items-center gap-2 nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-6">
+                <span class="h-2 w-2 rounded-full bg-sky-400 nexora-badge-dot"></span>
+                <span>NEXT + AURA &middot; WORLDWIDE</span>
+            </div>
+
+            <h1 data-hero-stagger="2" class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+                <span class="aura-gradient-animated">Building What&#x27;s Next.</span>
+            </h1>
+
+            <p data-hero-stagger="3" class="mt-6 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                A global innovation company delivering end-to-end technology solutions. We unite
+                <span class="text-slate-900 dark:text-white font-semibold">Research, ML, Full Stack Development, ETL, DevOps, CI/CD &amp; Automation</span>
+                — engineering high-trust systems for clients worldwide.
+            </p>
+
+            <div data-hero-stagger="4" class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="/NEXORA/contact/" class="nexora-btn-primary rounded-full px-6 py-3">
+                    Work With Us
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="/NEXORA/products/" class="nexora-btn-secondary rounded-full px-6 py-3">
+                    Explore Our Products
+                </a>
+            </div>
+        </div>
+
+        <!-- Animated Ecosystem Circuit Hub -->
+        <div data-hero-stagger="5" class="circuit-hub-stage relative mt-14 mx-auto max-w-5xl">
+            <!-- SVG Circuit Traces (Desktop / Tablet) -->
+            <svg class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 310" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Left Top -> Center -->
+                <path class="circuit-trace-base" d="M 110 55 L 310 55 L 370 135 L 455 135" />
+                <path class="circuit-trace-pulse circuit-pulse-indigo circuit-delay-1" d="M 110 55 L 310 55 L 370 135 L 455 135" />
+
+                <!-- Left Mid -> Center -->
+                <path class="circuit-trace-base" d="M 85 155 L 450 155" />
+                <path class="circuit-trace-pulse circuit-pulse-sky circuit-delay-2" d="M 85 155 L 450 155" />
+
+                <!-- Left Bottom -> Center -->
+                <path class="circuit-trace-base" d="M 135 255 L 330 255 L 385 175 L 455 175" />
+                <path class="circuit-trace-pulse circuit-pulse-amber circuit-delay-3" d="M 135 255 L 330 255 L 385 175 L 455 175" />
+
+                <!-- Right Top -> Center -->
+                <path class="circuit-trace-base" d="M 890 55 L 690 55 L 630 135 L 545 135" />
+                <path class="circuit-trace-pulse circuit-pulse-amber circuit-delay-4" d="M 890 55 L 690 55 L 630 135 L 545 135" />
+
+                <!-- Right Mid -> Center -->
+                <path class="circuit-trace-base" d="M 915 155 L 550 155" />
+                <path class="circuit-trace-pulse circuit-pulse-indigo circuit-delay-5" d="M 915 155 L 550 155" />
+
+                <!-- Right Bottom -> Center -->
+                <path class="circuit-trace-base" d="M 865 255 L 670 255 L 615 175 L 545 175" />
+                <path class="circuit-trace-pulse circuit-pulse-sky circuit-delay-6" d="M 865 255 L 670 255 L 615 175 L 545 175" />
+            </svg>
+
+            <!-- Central NEXORA Core Chip -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+                <div class="relative flex items-center justify-center">
+                    <span class="circuit-core-ring absolute h-28 w-28 rounded-3xl border border-indigo-400/50" aria-hidden="true"></span>
+                    <div class="relative h-24 w-24 rounded-2xl border border-indigo-500/50 bg-slate-900/95 dark:bg-[#0E1325]/95 shadow-aura backdrop-blur-xl flex flex-col items-center justify-center gap-1">
+                        <span class="font-display text-xl font-bold tracking-wider aura-gradient-animated">NX</span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">CORE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Satellite Nodes (Desktop / Tablet) -->
+            <a href="/NEXORA/divisions/" class="hidden sm:flex circuit-node circuit-node-d1 circuit-pos-1 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-indigo-500 shadow-card group" title="NEXORA Labs — Research">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Labs</span>
+            </a>
+
+            <a href="/NEXORA/services/" class="hidden sm:flex circuit-node circuit-node-d2 circuit-pos-2 absolute -translate-y-1/2 h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-sky-400 shadow-card group" title="NEXORA Systems — Engineering">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Systems</span>
+            </a>
+
+            <a href="/NEXORA/projects/" class="hidden sm:flex circuit-node circuit-node-d3 circuit-pos-3 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-amber-400 shadow-card group" title="NEXORA Secure — Security">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Secure</span>
+            </a>
+
+            <a href="/NEXORA/products/" class="hidden sm:flex circuit-node circuit-node-d4 circuit-pos-4 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-amber-400 shadow-card group" title="NEXORA Ventures — Products">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Ventures</span>
+            </a>
+
+            <a href="/NEXORA/research/" class="hidden sm:flex circuit-node circuit-node-d5 circuit-pos-5 absolute -translate-y-1/2 h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-indigo-400 shadow-card group" title="Publications &amp; R&amp;D">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18h8m-4-6v6m-1-9 4-4 3 3-4 4m-3-3-1.5 1.5a2.121 2.121 0 1 0 3 3L12 12m4 9H4"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Research</span>
+            </a>
+
+            <a href="/NEXORA/insights/" class="hidden sm:flex circuit-node circuit-node-d6 circuit-pos-6 absolute h-14 w-14 rounded-2xl border border-slate-300/60 dark:border-slate-700/80 bg-white/85 dark:bg-[#121830]/90 backdrop-blur-md items-center justify-center text-sky-400 shadow-card group" title="Engineering Insights">
+                
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+</svg>
+
+
+                <span class="pointer-events-none absolute -bottom-6 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 whitespace-nowrap">Insights</span>
+            </a>
+        </div>
+
+        <!-- Dual Business Model Strip -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div data-hero-stagger="5" class="nexora-card nexora-card-hover p-6 sm:p-7 flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+                    
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Pillar 01 &middot; Client Engagements</span>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Full Stack, ML, DevOps &amp; ETL Services</h2>
+                    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                        Full stack web apps, ML-integrated projects, ETL pipelines, DevOps &amp; CI/CD automation, and applied research for global clients.
+                    </p>
+                </div>
+            </div>
+            <div data-hero-stagger="6" class="nexora-card nexora-card-hover p-6 sm:p-7 flex items-start gap-4">
+                <div class="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                    
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400">Pillar 02 &middot; In-House Ventures</span>
+                    <h2 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white">Independent Products &amp; Automation Tools</h2>
+                    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                        SaaS platforms, automation frameworks, developer tools, open research outputs, and ventures incubated inside NEXORA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Divisions Overview -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl ">
+    
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-3">
+            OUR STRUCTURE
+        </span>
+    
+    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Nine services, one ecosystem.
+    </h2>
+    
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Every discipline collaborates under NEXORA—connecting research, full stack development, ML, ETL, DevOps, and automation worldwide.
+        </p>
+    
+</div>
+
+        <a href="/NEXORA/divisions/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            All divisions &rarr;
+        </a>
+    </div>
+
+    
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+                <a href="/NEXORA/divisions/nexora-labs/" class="group relative overflow-hidden nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+         style="background: #818CF8;"></div>
+    <div class="relative">
+        <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/60 dark:border-slate-700/80"
+             style="color: #818CF8; background: #818CF818;">
+            
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18h8m-4-6v6m-1-9 4-4 3 3-4 4m-3-3-1.5 1.5a2.121 2.121 0 1 0 3 3L12 12m4 9H4"/>
+</svg>
+
+
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+            NEXORA Labs
+        </h3>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Applied R&amp;D, AI/ML experimentation, and peer-reviewed publications.
+        </p>
+    </div>
+    <div class="relative mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold" style="color: #818CF8;">
+        <span>Explore division</span>
+        <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+    </div>
+</a>
+
+            
+                <a href="/NEXORA/divisions/nexora-systems/" class="group relative overflow-hidden nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+         style="background: #38BDF8;"></div>
+    <div class="relative">
+        <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/60 dark:border-slate-700/80"
+             style="color: #38BDF8; background: #38BDF818;">
+            
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+            NEXORA Systems
+        </h3>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Custom software engineering, workflow automation, ETL pipelines, and SaaS products.
+        </p>
+    </div>
+    <div class="relative mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold" style="color: #38BDF8;">
+        <span>Explore division</span>
+        <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+    </div>
+</a>
+
+            
+                <a href="/NEXORA/divisions/nexora-secure/" class="group relative overflow-hidden nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+         style="background: #34D399;"></div>
+    <div class="relative">
+        <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/60 dark:border-slate-700/80"
+             style="color: #34D399; background: #34D39918;">
+            
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+            NEXORA Secure
+        </h3>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Security assessments, threat modeling, and hardened application engineering.
+        </p>
+    </div>
+    <div class="relative mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold" style="color: #34D399;">
+        <span>Explore division</span>
+        <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+    </div>
+</a>
+
+            
+                <a href="/NEXORA/divisions/nexora-ventures/" class="group relative overflow-hidden nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div class="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+         style="background: #FB923C;"></div>
+    <div class="relative">
+        <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300/60 dark:border-slate-700/80"
+             style="color: #FB923C; background: #FB923C18;">
+            
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors">
+            NEXORA Ventures
+        </h3>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Venture building, product incubation, and technical entrepreneurship.
+        </p>
+    </div>
+    <div class="relative mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold" style="color: #FB923C;">
+        <span>Explore division</span>
+        <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+    </div>
+</a>
+
+            
+        </div>
+    
+    
+</section>
+
+<!-- Bento Ecosystem Showcase (Video 00:00–00:05) -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-4">
+            NEXORA PLATFORM
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Unleash your product&rsquo;s full potential
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Bento Top Left (7 cols) -->
+        <div class="lg:col-span-7 bento-card-tall nexora-card-hover p-6 sm:p-8 flex flex-col justify-between overflow-hidden reveal">
+            <div class="relative z-10 max-w-md">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Low-latency systems &amp; ML pipelines</h3>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Production backends, ETL pipelines, ML workflows, and DevOps automation engineered for speed and reliability.
+                </p>
+            </div>
+            <div class="bento-well relative mt-6 h-24 rounded-xl border border-slate-200/70 dark:border-slate-800/80 overflow-hidden flex items-center px-5">
+                <div class="aura-grid-bg aura-grid-animated absolute inset-0 opacity-30"></div>
+                <div class="relative flex items-center gap-3 text-xs font-mono text-sky-300">
+                    <span class="h-2.5 w-2.5 rounded-full bg-sky-400 nexora-badge-dot"></span>
+                    <span>PIPELINE LATENCY &lt; 30ms &middot; 99.98% UPTIME</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bento Top Right (5 cols) -->
+        <div class="lg:col-span-5 bento-card-tall nexora-card-hover p-6 sm:p-8 flex flex-col justify-between overflow-hidden reveal">
+            <div class="bento-well relative mx-auto my-4 h-24 w-24 rounded-2xl border border-indigo-500/40 flex items-center justify-center shadow-aura">
+                <span class="circuit-core-ring absolute h-24 w-24 rounded-2xl border border-sky-400/40" aria-hidden="true"></span>
+                <span class="font-display text-xl font-bold aura-gradient-animated">NX</span>
+            </div>
+            <div class="relative z-10">
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Single ecosystem for every build</h3>
+                <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                    Research, ML, full stack, ETL, DevOps, and automation unified under one roof.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bento Mid 1 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Security &amp; privacy first</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                RBAC hardening, threat modeling, and zero-trust architecture baked into every delivery.
+            </p>
+        </div>
+
+        <!-- Bento Mid 2 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+</svg>
+
+
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Scalable data &amp; ETL</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Fault-tolerant ingestion, storage, and analytics pipelines built to grow with your workload.
+            </p>
+        </div>
+
+        <!-- Bento Mid 3 (4 cols) -->
+        <div class="bento-span-4 nexora-card-hover p-6 sm:p-7 reveal">
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+                
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18h8m-4-6v6m-1-9 4-4 3 3-4 4m-3-3-1.5 1.5a2.121 2.121 0 1 0 3 3L12 12m4 9H4"/>
+</svg>
+
+
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Applied AI &amp; custom models</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                Empirical R&amp;D, fine-tuned models, and reproducible benchmarks from NEXORA Labs.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Rotating 3D Dotted Global Ecosystem Section -->
+<section class="globe-stage relative border-y border-slate-200/70 dark:border-slate-800/80 bg-slate-950 text-white pt-20 pb-0 mt-20">
+    <div class="globe-aura-rim" aria-hidden="true"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="reveal inline-flex items-center gap-2 nexora-badge border-indigo-400/30 bg-indigo-500/10 text-indigo-300 mb-5">
+            <span class="h-2 w-2 rounded-full bg-amber-400 nexora-badge-dot"></span>
+            <span>GLOBAL ECOSYSTEM</span>
+        </div>
+        <h2 class="reveal font-display text-3xl sm:text-5xl font-bold tracking-tight">
+            Engineered for global scale, delivered worldwide.
+        </h2>
+        <p class="reveal mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+            Connecting research, ML-integrated solutions, full stack platforms, DevOps pipelines, and automation systems across teams worldwide.
+        </p>
+    </div>
+    <div class="relative max-w-5xl mx-auto mt-6 px-4">
+        <canvas id="nexora-globe" class="globe-canvas block cursor-grab active:cursor-grabbing" aria-label="Interactive rotating 3D dotted globe"></canvas>
+    </div>
+</section>
+
+<!-- Interactive Capabilities Playground + Use Cases (Light Contrast Band, Video 00:11–00:19) -->
+<section class="bg-slate-50 text-slate-900 border-y border-slate-200 py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto reveal">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                Experience it now
+            </h2>
+            <p class="mt-3 text-slate-600 text-base">
+                Explore how NEXORA&rsquo;s services span research, ML, full stack development, ETL, DevOps, CI/CD, and automation.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <span class="chevron-flow hidden sm:inline text-xs font-mono tracking-widest text-slate-400">&lsaquo;&lsaquo;&lsaquo;</span>
+                <div class="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-2 shadow-sm">
+                    <span class="h-7 w-7 rounded-full bg-indigo-500/10 text-indigo-600 inline-flex items-center justify-center">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+</span>
+                    <span class="h-7 w-7 rounded-full bg-sky-500/10 text-sky-600 inline-flex items-center justify-center">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+</span>
+                    <span class="h-7 w-7 rounded-full bg-amber-500/10 text-amber-600 inline-flex items-center justify-center">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+</span>
+                    <span class="h-7 w-7 rounded-full bg-emerald-500/10 text-emerald-600 inline-flex items-center justify-center">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+</span>
+                </div>
+                <span class="chevron-flow hidden sm:inline text-xs font-mono tracking-widest text-slate-400">&rsaquo;&rsaquo;&rsaquo;</span>
+            </div>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-card reveal">
+            <div class="text-center max-w-xl mx-auto">
+                <div class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 mb-4">
+                    
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+                    Discover the NEXORA Ecosystem
+                </h3>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+                <button type="button" data-realm-btn data-realm-tag="Research &amp; ML" data-realm-prompt="Build an ML-integrated research pipeline with custom models, reproducible benchmarks, and automated evaluation." class="text-left rounded-2xl border border-indigo-500/60 bg-indigo-500/10 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-indigo-600">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18h8m-4-6v6m-1-9 4-4 3 3-4 4m-3-3-1.5 1.5a2.121 2.121 0 1 0 3 3L12 12m4 9H4"/>
+</svg>
+
+</span>
+                        Research &amp; ML Projects
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Applied AI/ML studies, custom model training &amp; research pipelines.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="Full Stack &amp; Web App" data-realm-prompt="Architect a production-ready full stack web application with modern frontend, robust APIs, and scalable backend." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-sky-600">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2ZM9 9h6v6H9V9Z"/>
+</svg>
+
+</span>
+                        Full Stack Development
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">End-to-end web apps, APIs, SaaS platforms &amp; microservices.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="DevOps &amp; CI/CD" data-realm-prompt="Set up a complete DevOps pipeline with CI/CD automation, containerization, infrastructure-as-code, and monitoring." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-amber-600">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+</span>
+                        DevOps &amp; CI/CD Pipeline
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Containerization, automated deploys, monitoring &amp; infrastructure.</p>
+                </button>
+                <button type="button" data-realm-btn data-realm-tag="ETL &amp; Automation" data-realm-prompt="Build fault-tolerant ETL data pipelines and workflow automation systems that scale with your data." class="text-left rounded-2xl border border-slate-200 p-4 transition hover:border-indigo-500/60">
+                    <div class="flex items-center gap-2.5 font-display text-sm font-bold text-slate-900">
+                        <span class="text-emerald-600">
+<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+</svg>
+
+</span>
+                        ETL &amp; Automation
+                    </div>
+                    <p class="mt-1 text-xs text-slate-600">Data pipelines, workflow automation &amp; process orchestration.</p>
+                </button>
+            </div>
+
+            <div class="mt-6 max-w-3xl mx-auto flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="realm-active-tag" class="shrink-0 rounded-lg bg-indigo-600/10 text-indigo-600 px-2.5 py-1 text-[11px] font-mono font-semibold">Research &amp; ML</span>
+                    <p id="realm-prompt-text" class="truncate text-xs sm:text-sm text-slate-700 transition-opacity duration-150">
+                        Build an ML-integrated research pipeline with custom models, reproducible benchmarks, and automated evaluation.
+                    </p>
+                </div>
+                <a href="/NEXORA/contact/" class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm transition" aria-label="Start this project">&rarr;</a>
+            </div>
+        </div>
+
+        <!-- 3x2 Use-Cases Grid (Video 00:15–00:19) -->
+        <div class="mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="nexora-badge border-slate-300 bg-white text-slate-700 mb-4">
+                    VERSATILE CAPABILITIES
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                    A flexible solution for diverse use cases
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Full Stack Development</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Modern web applications &amp; SPAs</li>
+                        <li>&bull; REST &amp; GraphQL API platforms</li>
+                        <li>&bull; Database design &amp; optimization</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">ML &amp; AI Projects</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Custom model training &amp; fine-tuning</li>
+                        <li>&bull; ML-integrated web applications</li>
+                        <li>&bull; Computer vision &amp; NLP solutions</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">DevOps &amp; CI/CD</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; CI/CD pipeline design &amp; automation</li>
+                        <li>&bull; Docker &amp; Kubernetes orchestration</li>
+                        <li>&bull; Cloud infrastructure &amp; monitoring</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">ETL &amp; Data Pipelines</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Real-time stream ingestion</li>
+                        <li>&bull; Data warehouse &amp; analytics modeling</li>
+                        <li>&bull; Automated reporting pipelines</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Research &amp; Projects</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Reproducible experiment suites</li>
+                        <li>&bull; Technical whitepapers &amp; benchmarks</li>
+                        <li>&bull; End-to-end project delivery</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition reveal">
+                    <h3 class="font-display text-lg font-bold text-slate-900">Automation &amp; Web Apps</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+                        <li>&bull; Workflow &amp; process automation</li>
+                        <li>&bull; SaaS product design &amp; launch</li>
+                        <li>&bull; Progressive web applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl ">
+    
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-3">
+            OWN PRODUCTS
+        </span>
+    
+    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Built inside NEXORA.
+    </h2>
+    
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Software tools, research platforms, and venture prototypes crafted by our teams.
+        </p>
+    
+</div>
+
+        <a href="/NEXORA/products/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            View all products &rarr;
+        </a>
+    </div>
+
+    
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+                <article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="/NEXORA/products/auraflow-etl-placeholder/" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg">
+                <span class="font-display text-2xl font-bold tracking-wider text-indigo-500/50">AuraFlow ETL (Pla…</span>
+            </div>
+        
+        <span class="absolute top-3 right-3 nexora-badge border-sky-500/40 bg-sky-500/15 text-sky-300 backdrop-blur-md">
+            Beta
+        </span>
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">NEXORA Systems</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="/NEXORA/products/auraflow-etl-placeholder/" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    AuraFlow ETL (Placeholder)
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                [Placeholder] Lightweight declarative ETL orchestrator for small engineering teams.
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold">
+            <a href="/NEXORA/products/auraflow-etl-placeholder/" class="text-indigo-600 dark:text-indigo-400 hover:underline">View product &rarr;</a>
+            
+        </div>
+    </div>
+</article>
+
+            
+                <article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="/NEXORA/products/citelens-scholar-placeholder/" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg">
+                <span class="font-display text-2xl font-bold tracking-wider text-indigo-500/50">CiteLens Scholar …</span>
+            </div>
+        
+        <span class="absolute top-3 right-3 nexora-badge border-indigo-500/40 bg-indigo-500/15 text-indigo-300 backdrop-blur-md">
+            In development
+        </span>
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">NEXORA Labs</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="/NEXORA/products/citelens-scholar-placeholder/" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    CiteLens Scholar (Placeholder)
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                [Placeholder] Structured literature synthesis assistant built by NEXORA Labs.
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold">
+            <a href="/NEXORA/products/citelens-scholar-placeholder/" class="text-indigo-600 dark:text-indigo-400 hover:underline">View product &rarr;</a>
+            
+        </div>
+    </div>
+</article>
+
+            
+                <article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="/NEXORA/products/gatecheck-audit-kit-placeholder/" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg">
+                <span class="font-display text-2xl font-bold tracking-wider text-indigo-500/50">GateCheck Audit K…</span>
+            </div>
+        
+        <span class="absolute top-3 right-3 nexora-badge border-emerald-500/40 bg-emerald-500/15 text-emerald-300 backdrop-blur-md">
+            Live
+        </span>
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">NEXORA Secure</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="/NEXORA/products/gatecheck-audit-kit-placeholder/" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    GateCheck Audit Kit (Placeholder)
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                [Placeholder] Automated pre-release security hygiene checklist and header scanner.
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold">
+            <a href="/NEXORA/products/gatecheck-audit-kit-placeholder/" class="text-indigo-600 dark:text-indigo-400 hover:underline">View product &rarr;</a>
+            
+        </div>
+    </div>
+</article>
+
+            
+        </div>
+    
+</section>
+
+<!-- Featured Projects / Case Studies -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl ">
+    
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-3">
+            CASE STUDIES
+        </span>
+    
+    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Selected engineering &amp; security work.
+    </h2>
+    
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            How we approach complex systems, data pipelines, and security hardening.
+        </p>
+    
+</div>
+
+        <a href="/NEXORA/projects/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            All case studies &rarr;
+        </a>
+    </div>
+
+    
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+                <article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="/NEXORA/projects/unified-research-data-pipeline-placeholder/" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg p-6 text-center">
+                <span class="font-display text-sm font-semibold uppercase tracking-widest text-sky-500/70">NEXORA Systems Case Study</span>
+            </div>
+        
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-sky-600 dark:text-sky-400">
+                <span>NEXORA Systems</span>
+                
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="/NEXORA/projects/unified-research-data-pipeline-placeholder/" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    [Placeholder] Unified Research &amp; Analytics Data Pipeline
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                [Placeholder] Fragmented spreadsheets and manual exports slowed down weekly analysis across teams.
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80">
+            
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    
+                        <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">ETL</span>
+                    
+                        <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">PostgreSQL</span>
+                    
+                        <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">Python</span>
+                    
+                </div>
+            
+            <a href="/NEXORA/projects/unified-research-data-pipeline-placeholder/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                Read case study &rarr;
+            </a>
+        </div>
+    </div>
+</article>
+
+            
+                <article class="group nexora-card-hover overflow-hidden flex flex-col reveal">
+    <a href="/NEXORA/projects/web-application-hardening-review-placeholder/" class="block aspect-[16/9] bg-slate-100 dark:bg-[#151C36] overflow-hidden relative">
+        
+            <div class="h-full w-full flex items-center justify-center aura-grid-bg p-6 text-center">
+                <span class="font-display text-sm font-semibold uppercase tracking-widest text-sky-500/70">NEXORA Secure Case Study</span>
+            </div>
+        
+    </a>
+    <div class="p-6 flex-1 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono text-sky-600 dark:text-sky-400">
+                <span>NEXORA Secure</span>
+                
+            </div>
+            <h3 class="mt-2 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <a href="/NEXORA/projects/web-application-hardening-review-placeholder/" class="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
+                    [Placeholder] Web Application Security &amp; Hardening Review
+                </a>
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
+                [Placeholder] An early-stage web platform needed systematic verification of authentication, headers, and access controls prior to launch.
+            </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80">
+            
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    
+                        <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">AppSec</span>
+                    
+                        <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">Django</span>
+                    
+                </div>
+            
+            <a href="/NEXORA/projects/web-application-hardening-review-placeholder/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                Read case study &rarr;
+            </a>
+        </div>
+    </div>
+</article>
+
+            
+        </div>
+    
+</section>
+
+<!-- Research Highlights -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl ">
+    
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-3">
+            NEXORA LABS
+        </span>
+    
+    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Research highlights.
+    </h2>
+    
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Papers, technical reports, and ongoing empirical studies.
+        </p>
+    
+</div>
+
+        <a href="/NEXORA/research/" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">
+            Research archive &rarr;
+        </a>
+    </div>
+
+    
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+                <article class="nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">2026</span>
+            <span class="nexora-badge border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-300">
+                Under review
+            </span>
+        </div>
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
+            [Placeholder] Resource-Efficient Document Representation for Low-Resource Languages
+        </h3>
+        <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 font-medium">NEXORA Labs Research Group (Placeholder Authors)</p>
+        
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 italic">Workshop / Conference Venue (Placeholder)</p>
+        
+        
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline select-none">
+                    Read abstract
+                </summary>
+                <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Placeholder abstract describing ongoing research work in NEXORA Labs. Replace with actual accepted or working paper details.</p>
+            </details>
+        
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">NLP</span>
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">PyTorch</span>
+            
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+            
+            
+        </div>
+    </div>
+</article>
+
+            
+                <article class="nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">2026</span>
+            <span class="nexora-badge border-sky-500/40 bg-sky-500/10 text-sky-600 dark:text-sky-300">
+                Ongoing
+            </span>
+        </div>
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
+            [Placeholder] Evaluating Automated Schema Drift Detection in Small-Scale ETL
+        </h3>
+        <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 font-medium">NEXORA Systems &amp; Labs (Placeholder Authors)</p>
+        
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 italic">Ongoing Internal Study</p>
+        
+        
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline select-none">
+                    Read abstract
+                </summary>
+                <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Placeholder summary of an ongoing benchmark comparing lightweight schema validation tools.</p>
+            </details>
+        
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">ETL</span>
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">Python</span>
+            
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+            
+            
+        </div>
+    </div>
+</article>
+
+            
+                <article class="nexora-card-hover p-6 flex flex-col justify-between reveal">
+    <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">2025</span>
+            <span class="nexora-badge border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">
+                Accepted
+            </span>
+        </div>
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white leading-snug">
+            [Placeholder] Practical Threat Modeling Patterns for Student-Built SaaS Platforms
+        </h3>
+        <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 font-medium">NEXORA Secure &amp; Systems (Placeholder Authors)</p>
+        
+            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 italic">NEXORA Technical Report Series (Placeholder)</p>
+        
+        
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline select-none">
+                    Read abstract
+                </summary>
+                <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Placeholder technical report summarizing repeatable security patterns for small engineering teams.</p>
+            </details>
+        
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">AppSec</span>
+            
+                <span class="rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">SaaS</span>
+            
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+            
+            
+        </div>
+    </div>
+</article>
+
+            
+        </div>
+    
+</section>
+
+<!-- Core Values -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <div class="mb-10">
+        <div class="max-w-3xl ">
+    
+        <span class="nexora-badge border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 mb-3">
+            CORE VALUES
+        </span>
+    
+    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Principles that guide every build.
+    </h2>
+    
+        <p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            Decisions anchored in evidence, shared craftsmanship, and responsible engineering.
+        </p>
+    
+</div>
+
+    </div>
+
+    
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>
+</svg>
+
+
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Innovation</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Challenge conventional thinking and explore bold architectures.</p>
+                </div>
+            
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+</svg>
+
+
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Collaboration</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Build together, grow together across disciplines and teams.</p>
+                </div>
+            
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18h8m-4-6v6m-1-9 4-4 3 3-4 4m-3-3-1.5 1.5a2.121 2.121 0 1 0 3 3L12 12m4 9H4"/>
+</svg>
+
+
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Research</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Decide through knowledge, rigorous experimentation, and evidence.</p>
+                </div>
+            
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>
+</svg>
+
+
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Execution</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Turn ambitious ideas into reliable, real-world impact.</p>
+                </div>
+            
+                <div class="nexora-card p-6 reveal">
+                    <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-500">
+                        
+<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 7v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-4Z"/>
+</svg>
+
+
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Integrity</h3>
+                    <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Create technology responsibly with security and ethics at the core.</p>
+                </div>
+            
+        </div>
+    
+    
+</section>
+
+
+<!-- Partners / Affiliations -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <p class="text-center text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-6">
+        Partners &amp; Affiliations
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-6">
+        
+            <a href="https://example.org" target="_blank" rel="noopener noreferrer"
+               class="nexora-card px-5 py-3 flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:border-indigo-500/40">
+                
+                <span>Placeholder Academic / Community Partner</span>
+            </a>
+        
+    </div>
+</section>
+
+
+<!-- Frequently Asked Questions (Video 00:22–00:23) -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+    <h2 class="text-center font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-10 reveal">
+        Frequently asked questions
+    </h2>
+    <div class="space-y-3">
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="true" aria-controls="home-faq-1" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>What does NEXORA build and deliver?</span>
+                <span data-faq-chevron class="rotate-180 text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-1" class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                NEXORA delivers end-to-end technology solutions including Research, ML-integrated projects, Full Stack Development, Web Apps, ETL pipelines, DevOps &amp; CI/CD automation, and process automation—serving clients worldwide.
+            </div>
+        </div>
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="home-faq-2" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>Can we engage NEXORA for client engineering or security audits?</span>
+                <span data-faq-chevron class="text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-2" class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Absolutely. We partner with startups and organizations globally for full stack development, ML-integrated solutions, ETL pipelines, DevOps &amp; CI/CD setup, automation projects, and applied research.
+            </div>
+        </div>
+        <div class="nexora-card overflow-hidden reveal">
+            <button type="button" data-faq-trigger aria-expanded="false" aria-controls="home-faq-3" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>How do we collaborate or join a NEXORA division?</span>
+                <span data-faq-chevron class="text-slate-400">&darr;</span>
+            </button>
+            <div id="home-faq-3" class="hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Reach out through our Contact page to scope a project, or explore open fellowships and engineering roles on our Careers page.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+    <div class="relative overflow-hidden rounded-3xl border border-slate-300/60 dark:border-slate-800 bg-slate-950 dark:bg-[#070913] px-6 py-16 sm:px-12 sm:py-24 text-center text-white shadow-aura reveal">
+        <div class="cta-horizon-glow" aria-hidden="true"></div>
+        <div class="relative max-w-2xl mx-auto">
+            <span class="nexora-badge border-sky-400/30 bg-sky-400/10 text-sky-300 mb-5">
+                COLLABORATE WITH NEXORA
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">
+                Contact us to discuss your project
+            </h2>
+            <p class="mt-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+                Whether you need applied R&D, software & ETL engineering, security assessment, or venture co-building—let's build what's next together.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="/NEXORA/contact/" class="nexora-btn-primary rounded-full px-6 py-3 bg-white text-slate-950 hover:bg-slate-100 shadow-lg shadow-white/15">
+                    Talk to an expert
+                </a>
+                <a href="/NEXORA/products/" class="inline-flex items-center justify-center rounded-full border border-slate-600/80 bg-slate-900/70 hover:border-sky-400 px-6 py-3 text-sm font-semibold text-white transition">
+                    Explore Our Products
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#080B18] mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+            <!-- Brand & Newsletter -->
+            <div class="lg:col-span-5">
+                <a href="/NEXORA/" class="inline-flex items-center gap-2.5">
+                    <span class="font-display text-xl font-bold tracking-wider text-slate-900 dark:text-white">NEXORA</span>
+                    <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">NEXT + AURA</span>
+                </a>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+                    NEXORA — Global innovation company delivering research, ML, full stack, ETL, DevOps &amp; automation solutions.
+                </p>
+
+                <!-- Newsletter Signup -->
+                <div class="mt-6 max-w-md">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                        Stay updated on research &amp; releases
+                    </p>
+                    <form method="post"
+                          action="/NEXORA/newsletter/subscribe/"
+                          hx-post="/NEXORA/newsletter/subscribe/"
+                          hx-target="#newsletter-feedback"
+                          hx-swap="innerHTML"
+                          class="flex flex-col sm:flex-row gap-2">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="EXgptFK5xTjp3MD71aynAM2zg02zmYgyfH3u4cdeHjunxTU0ItQ7uDYyN2E11qaW">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                        <label for="footer-newsletter-email" class="sr-only">Email address</label>
+                        <input id="footer-newsletter-email" name="email" type="email" required placeholder="you@organization.org"
+                               class="nexora-input flex-1">
+                        <button type="submit" class="nexora-btn-primary shrink-0 py-2.5">Subscribe</button>
+                    </form>
+                    <div id="newsletter-feedback" class="mt-2 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Divisions -->
+            <div class="lg:col-span-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Divisions</h3>
+                <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                    
+                        <li><a href="/NEXORA/divisions/nexora-labs/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">NEXORA Labs</a></li>
+                    
+                        <li><a href="/NEXORA/divisions/nexora-systems/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">NEXORA Systems</a></li>
+                    
+                        <li><a href="/NEXORA/divisions/nexora-secure/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">NEXORA Secure</a></li>
+                    
+                        <li><a href="/NEXORA/divisions/nexora-ventures/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">NEXORA Ventures</a></li>
+                    
+                </ul>
+            </div>
+
+            <!-- Explore -->
+            <div class="lg:col-span-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Company</h3>
+                <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a href="/NEXORA/about/" class="hover:text-indigo-600 dark:hover:text-indigo-400">About</a></li>
+                    <li><a href="/NEXORA/services/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Services</a></li>
+                    <li><a href="/NEXORA/products/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Products</a></li>
+                    <li><a href="/NEXORA/projects/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Case Studies</a></li>
+                    <li><a href="/NEXORA/research/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Research</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect -->
+            <div class="lg:col-span-3">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white mb-4">Connect</h3>
+                <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a href="/NEXORA/team/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Team</a></li>
+                    <li><a href="/NEXORA/insights/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Insights</a></li>
+                    <li><a href="/NEXORA/careers/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Careers</a></li>
+                    <li><a href="/NEXORA/contact/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a></li>
+                    
+                        <li class="pt-1 font-mono text-xs text-slate-500">hello@nexora.example</li>
+                    
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-500">
+                    
+                    
+                    
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>&copy; 2026 NEXORA. Building What&#x27;s Next.</p>
+            <div class="flex items-center gap-5">
+                <a href="/NEXORA/privacy/" class="hover:text-slate-900 dark:hover:text-slate-200">Privacy Policy</a>
+                <a href="/NEXORA/terms/" class="hover:text-slate-900 dark:hover:text-slate-200">Terms of Use</a>
+                <a href="/NEXORA/sitemap.xml" class="hover:text-slate-900 dark:hover:text-slate-200">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <div id="cookie-banner" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0E1325]/95 backdrop-blur-xl p-5 shadow-2xl">
+    <div class="flex items-start gap-3">
+        <div class="flex-1">
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">Privacy &amp; Cookies</p>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                NEXORA uses essential cookies for security and remembers your theme preference locally.
+                See our <a href="/NEXORA/privacy/" class="underline text-indigo-600 dark:text-indigo-400">Privacy Policy</a>.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button id="cookie-accept" type="button" class="rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 text-xs font-semibold text-white transition">
+                    Accept
+                </button>
+                <button id="cookie-dismiss" type="button" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-500 transition">
+                    Essential Only
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Shared Image Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Image preview">
+        <div class="relative max-w-4xl w-full">
+            <button id="lightbox-close" type="button" aria-label="Close preview" class="absolute -top-11 right-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-indigo-500">
+                Close &times;
+            </button>
+            <img id="lightbox-image" src="" alt="Preview" class="w-full max-h-[80vh] object-contain rounded-2xl border border-slate-700/60 bg-slate-900">
+            <p id="lightbox-caption" class="mt-3 text-center text-sm text-slate-300"></p>
+        </div>
+    </div>
+
+    <script src="/NEXORA/static/js/htmx.min.js" defer></script>
+    <script src="/NEXORA/static/js/main.js?v=7" defer></script>
+    <script src="/NEXORA/static/js/animations.js?v=7" defer></script>
+    
+</body>
+</html>
